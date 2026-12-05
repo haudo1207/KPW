@@ -1,0 +1,579 @@
+BÀI GIẢNG 
+KHAI PHÁ DỮ LIỆU WEB
+CHƯƠNG2.
+THU THẬP VÀ TRÍCH XUẤT
+DỮ LIỆU WEB
+NGUYỄN THÀNH THỦY
+BỘ MÔN TIN HỌC QUẢN LÝ
+TRƯỜNG ĐẠI HỌC KINH TẾ, ĐẠI HỌC ĐÀ NẴNG
+THUYNT@DUE.EDU.VN
+NỘI DUNG
+❑ Tổng quan về Web Craping và Web Crawling
+❑ Các Framework hỗ trợ thu thập dữ liệu
+❑ Các vấn đề liên quan đến tính pháp lý
+❑ Cấu trúc và công nghệ xây dựng website
+❑ Thực hành Web Craping
+❑ Thực hành Web Crawling
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+2/52
+TÀI LIỆU THAM KHẢO
+▪ [R1] - Python Web Scraping: Hands-on data scraping and crawling using PyQT, 
+Selenium, HTML and Python (by Katharine Jarmul, Richard Lawson) – 2017, Second 
+Edition; [Download]
+▪ [R2] - Practical Web Scraping for Data Science: Best Practices and Examples with 
+Python (by Seppe vanden Broucke, Bart Baesens) - 2018; [Download]
+▪ [R3] - Web Scraping with Python: Collecting More Data from the Modern Web (by 
+Ryan Mitchell) - 2018, Second Edition; [Download]
+▪ Mã nguồn: https://github.com/thuy-nguyenthanh/Web_Mining_Class/tree/main/Chapter2
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+3/52
+TỔNG QUAN VỀ WEB SCRAPING VÀ WEB CRAWLING
+❑ Web Scraping
+▪ Là quá trình thực hiện trích xuất dữ liệu từ các trang web bằng cách thủ công hoặc
+tự động (chủ yếu), thông qua giao thức HTTP hoặc thông qua trình duyệt web;
+▪ Phần mềm Scraping sẽ thu thập những dữ liệu cần thiết theo yêu cầu của người
+thiết kế và không lấy toàn bộ nội dung trang web, dữ liệu được lưu vào CSDL hoặc
+các tệp rời rạc, để truy xuất hoặc phân tích sau này.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+ Source: https://vietnix.vn/wp-content/uploads/2021/06/web-scraping-2.png
+4/52
+TỔNG QUAN VỀ WEB SCRAPING VÀ WEB CRAWLING
+❑ Web Scraping
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Thu thập thông tin sản phẩm:
+- Tên sản phẩm
+- Hình ảnh
+- Giá bán
+- Số lượng đã bán
+- Tên địa phương
+- …
+5/52
+Source: https://en.wikipedia.org/wiki/Web_crawler#/media/File:WebCrawlerArchitecture.svg
+Tham khảo thêm: https://viblo.asia/p/tim-hieu-chung-ve-web-scraping-va-cac-van-de-can-quan-tam-djeZ1yXJZWz
+TỔNG QUAN VỀ WEB SCRAPING VÀ WEB CRAWLING
+❑ Web Scraping
+▪ Kiến trúc hệ thống Web Scraping
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+6/52
+TỔNG QUAN VỀ WEB SCRAPING VÀ WEB CRAWLING
+❑ Web Crawling
+▪ Là quá trình thực hiện trích xuất dữ liệu từ các trang web tương tự kỹ thuật Web
+Scraping, nhưng phần mềm Web Crawling sẽ duyệt qua tất cả các liên kết (link) có
+trên trang web và lấy toàn bộ nội dung trang web;
+▪ Các liên kết và các từ khóa (keywords) quan trọng trên trang sẽ được đánh chỉ mục
+(Indexing), dữ liệu sẽ được lưu vào CSDL hoặc các tệp rời rạc;
+▪ Thường sử dụng trên các máy tiềm kiếm (Search engine), như Google, Bing,
+Yahoo,…
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+7/52
+TỔNG QUAN VỀ WEB SCRAPING VÀ WEB CRAWLING
+❑ Web Crawling
+▪ Mô hình ứng dụng Web Crawling trong các máy tìm kiếm
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+ Source: https://neilpatel.com/wp-content/uploads/2018/03/crawling-web-pages.jpg
+8/52
+TỔNG QUAN VỀ WEB SCRAPING VÀ WEB CRAWLING
+❑ Web Crawling
+▪ Kiến trúc hệ thống Web Crawling
+Source: https://www.researchgate.net/publication/307827833/figure/fig1/AS:404469981433865@1473444566671/Abstract-Web-crawler-architecture_W640.jpg
+Tham khảo thêm: https://spiderum.com/bai-dang/Web-Crawling-va-Web-Scraping-Su-tranh-cai-giua-an-cap-tai-lieu-hay-la-mot-cong-nghe-thu-thap-du-lieu-ruk
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+9/52
+TỔNG QUAN VỀ WEB SCRAPING VÀ WEB CRAWLING
+❑ Phân biệt giữa Web Scraping và Web Crawling
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+ Source: http://prowebscraping.com/wp-content/uploads/2015/10/web-scraping-vs-web-crawling.png
+10/52
+CÁC FRAMEWORK HỖ TRỢ THU THẬP DỮ LIỆU
+❑ Beautiful Soup (BS4)
+▪ Là một thư viện có thể sử dụng để trích xuất dữ liệu từ các tài liệu HTML và XML;
+▪ Beautiful Soup cho phép di chuyển, tìm kiếm, thay đổi cũng như trích xuất dữ liệu 
+từ cây cú pháp;
+▪ Beautiful Soup là một trong những công cụ phổ biến cho việc thu thập dữ liệu web
+hiện nay.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE Source: https://stackabuse.s3.amazonaws.com/media/parsing-html-with-beautifulsoup-in-python-1.jpg
+11/52
+CÁC FRAMEWORK HỖ TRỢ THU THẬP DỮ LIỆU
+❑ Scrapy Framework
+▪ Scrapy là một framework rất mạnh mẽ trong việc trích xuất dữ liệu;
+▪ Scrapy có kiến trúc sự kiện, cho phép thực hiện các công việc như dọn dẹp, tạo, lưu 
+trữ, làm giàu dữ diệu. Ngoài ra, Scrapy có thể trích xuất dữ liệu từ các API. 
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE Source: https://images.viblo.asia/b546496a-8a45-4260-a6d4-9037fc888e7c.png
+12/52
+CÁC FRAMEWORK HỖ TRỢ THU THẬP DỮ LIỆU
+❑ Selenium
+▪ Selenium là công cụ kiểm thử phần mềm và được sử dụng trong thu thập dữ liệu tự 
+động rất phổ biến;
+▪ Selenium script có thể chạy được trên hầu hết các trình duyệt và các hệ điều hành 
+hiện nay. Selenium đặc biệt hiệu quả khi trang web có sử dụng mã JavaScript.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE Source: https://editor.analyticsvidhya.com/uploads/94821selenium.png
+13/52
+CÁC VẤNĐỀ LIÊN QUANĐẾN TÍNH PHÁP LÝ
+❑ Tính pháp lý khi thu thập và sử dụng dữ liệu
+▪ Thông tin được đăng tải trên các trang web, thường là những thông tin có bản
+quyền và quyền phổ biến thông tin của chủ sở hữu;
+▪ Việc thu thập dữ liệu, đặc biệt với quy mô lớn hoặc dữ liệu được sử dụng cho mục
+đích thương mại, anh/chị cần quan tâm đến tính pháp lý trước khi khai thác;
+▪ Một số lưu ý quan trọng, trước – trong – và sau khi tiến hành thu thập:
+‐ Xin phép bằng văn bản;
+‐ Kiểm tra các điều khoản sử dụng;
+‐ Chỉ khai thác thông tin được công khai;
+‐ Không ảnh hưởng đến hoạt động của hệ thống máy chủ, đường truyền;
+‐ Bản quyền và sử dụng hợp pháp.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+14/52
+CẤU TRÚC VÀ CÔNG NGHỆ XÂY DỰNG WEBSITE
+❑ Tệp robots.txt
+▪ Robots.txt là một tệp tin văn bản, nằm tại thư mục gốc của website và cung
+cấp hướng dẫn cho các công cụ tìm kiếm, thu thập thông tin về các trang có thể thu
+thập thông tin để lập chỉ mục.
+▪ Cấu trúc tệp robots.txt
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Allow: /wp-admin/images/*
+Sitemap: https://yourdomain.com/sitemap.xml 
+15/52
+CẤU TRÚC VÀ CÔNG NGHỆ XÂY DỰNG WEBSITE
+❑ Tệp robots.txt
+▪ Cấu trúc tệp robots.txt
+‐ User-agent: Chỉ định trình thu thập dữ liệu nào được đưa vào các chỉ thị. Sử dụng 
+một dấu * để cho tất cả các trình thu thập thông tin;
+‐ Disallow: Chỉ định các bot không được thu thập dữ liệu URL hoặc một phần của 
+trang web;
+‐ Allow: chỉ định các trang hoặc thư mục con nào có thể được truy cập;
+‐ Crawl-delay: chỉ định thời gian delay giữa các lần thu thập dữ liệu (mili giây);
+‐ Sitemap: chỉ định vị trí sơ đồ trang web;
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Tham khảo thêm tại đây: https://developers.google.com/search/docs/crawling-indexing/robots/create-robots-
+txt?hl=vi&ref_topic=6061961&visit_id=638062607108181824-2075086331&rd=1
+16/52
+CẤU TRÚC VÀ CÔNG NGHỆ XÂY DỰNG WEBSITE
+❑ Tệp robots.txt
+Nguồn: https://www.vietnetgroup.vn/wp-content/uploads/2017/12/
+chan-disallow-google-bot-trong-robots-txt.pngBài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+17/52
+CẤU TRÚC VÀ CÔNG NGHỆ XÂY DỰNG WEBSITE
+❑ Sitemap
+▪ Sitemap là một file liệt kê tất cả liên kết trong một website ở định dạng XML hoặc
+HTML. Qua đó các công cụ tìm kiếm có thể khám phá và index nội dung trên
+website một cách dễ dàng.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Source: https://gtvseo.com/wp-content/uploads/2021/10/khai-niem-sitemap-la-gi.jpg
+18/52
+CẤU TRÚC VÀ CÔNG NGHỆ XÂY DỰNG WEBSITE
+❑ Sitemap
+▪ Ví dụ về Sitemap:
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Nguồn: https://baomoi.com/sitemaps/sitemap-news.xml
+19/52
+CẤU TRÚC VÀ CÔNG NGHỆ XÂY DỰNG WEBSITE
+❑ Ước tính dung lượng của một website
+▪ Trước khi thu thập dữ liệu từ một website, ta cần ước tính dung lượng website để
+dự tính được thời gian thực hiện và chuẩn bị tài nguyên để lưu trữ;
+▪ Cách 1: sử dụng trình tìm kiếm nâng cao của google
+http://www.google.com/advanced_search
+▪ Cách 2: tìm kiếm nhanh với cú pháp sau trên công cụ tìm kiếm google
+‐ site:yourdomain.com
+‐ site:yourdomain.com/subfolder
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+20/52
+CẤU TRÚC VÀ CÔNG NGHỆ XÂY DỰNG WEBSITE
+❑ Ước tính dung lượng của một website
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+21/52
+CẤU TRÚC VÀ CÔNG NGHỆ XÂY DỰNG WEBSITE
+❑ Xác định công nghệ xây dựng một website
+▪ Việc xác định các công nghệ được sử dụng để xây dựng một website, giúp quá trình 
+tổ chức và thu thập dữ liệu được hiệu quả hơn;
+▪ Một số công nghệ phổ biến hiện nay: HTML, PHP , ASP .NET, Javascript, AngularJS, 
+React,…
+▪ Các trang web hỗ trợ xác định công nghệ:
+‐ https://whatcms.org
+‐ https://builtwith.com
+‐ https://w3techs.com
+‐ https://similartech.com
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+22/52
+THỰC HÀNH WEB SCRAPING
+❑ Phân tích cấu trúc trang web
+▪ Trang web được cấu thành bởi các thẻ HTML + CSS + JavaScript;
+▪ Để bóc tách được dữ liệu cần thu thập, crawler cần hiểu được các thành phần
+HTML, CSS và Javascript;
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Click phải lên trang, 
+chọn Inspect
+23/52
+THỰC HÀNH WEB SCRAPING
+❑ Phân tích cấu trúc trang web
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Nội dung thẻ HTML, 
+CSS, Javascript,…
+Nội dung cần 
+phân tích
+24/52
+THỰC HÀNH WEB SCRAPING
+❑ Download trang web với thư viện requests
+▪ Ví dụ 2.1: Sử dụng thư viện requests để lấy nội dung một trang web.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+import requests
+url = 'https://vnexpress.net/arsenal-sap-dung-tuong-wenger-4554241.html'
+r = requests.get(url)
+print(r.text)
+Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter2/Exam21.py
+25/52
+THỰC HÀNH WEB SCRAPING
+❑ Bóc tách dữ liệu web
+▪ Biểu thức chính quy (Regular expressions)
+▪ Thư viện Beautiful Soup và html5lib
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Source: https://res.cloudinary.com/practicaldev/image/fetch/s--0UjFRjoK--
+/c_imagga_scale,f_auto,fl_progressive,h_420,q_auto,w_1000/https://dev-to-uploads.s3.amazonaws.com/i/zpek00ubevoxvn458b01.png
+26/52
+THỰC HÀNH WEB SCRAPING
+❑ Bóc tách dữ liệu web
+▪ Biểu thức chính quy (RegEx - Regular Expressions)
+‐ RegEx là một chuỗi ký tự tạo thành một biểu mẫu tìm kiếm (search pattern). RegEx được sử dụng 
+để kiểm tra xem một chuỗi có chứa mẫu tìm kiếm được chỉ định hay không;
+‐ Ví dụ 2.2a: Trích xuất các chữ số từ một chuỗi ký tự
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Tham khảo thêm:
+- https://docs.python.org/3/howto/regex.html
+- https://viblo.asia/p/python-regex-Qbq5QMeE5D8
+- https://laptrinhtudau.com/bieu-thuc-chinh-quy-regex-trong-python/
+import re
+string = 'Lionel Messi was born on 24 June 1987 in Rosario, Santa Fe.In the 2022 FIFA 
+World Cup final on 18 December, Messi made his record 26th World Cup finals 
+appearance at Lusail Stadium'
+pattern = '\d+'
+result = re.findall(pattern, string) 
+print(result)
+['24', '1987', '2022', '18', '26']
+Biểu thức chính quy
+Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter2/Exam22a.py
+27/52
+THỰC HÀNH WEB SCRAPING
+❑ Bóc tách dữ liệu web
+▪ Biểu thức chính quy (RegEx - Regular Expressions)
+‐ Thư viện re trong Python hỗ trợ kiểu biểu thức này;
+• Cài đặt thư viện:
+• Ví dụ 2.2b: tách tên các món trong chuỗi HTML
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+import re
+html = '<ul><li>Coffee</li><li>Tea</li><li>Milk</li></ul>'
+L = re.findall("<li>(.*?)</li>",html)
+print(L)
+['Coffee', 'Tea', 'Milk']
+pip install -U requests
+Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter2/Exam22b.py
+28/52
+THỰC HÀNH WEB SCRAPING
+❑ Bóc tách dữ liệu web
+▪ Biểu thức chính quy (RegEx - Regular Expressions)
+‐ Ví dụ 2.3: bóc tách dữ liệu trên web nhatro123.com. Nội dung cần lấy: tiêu đề, đơn giá, diện tích, 
+nơi cho thuê, ngày đăng. Ghi nội dung vào file NhaTro123.txt.
+Cho thuê nhà đầy đủ nội thất ngay trung tâm thành phố 
+- 3.8 triệu/tháng
+- 30m²
+- Quận Hải Châu, Đà Nẵng
+- 1 ngày trước
+Nhà một trệt, một lầu 30m2, đầy đủ nội thất ngay Quận Hải Châu 
+- 3.8 triệu/tháng
+- 30m²
+- Quận Hải Châu, Đà Nẵng
+- 1 ngày trước
+CHO THUÊ PHÒNG TRỌ PHÒNG ĐẸP NHƯ KHÁCH SẠN FULL NỘI THẤT       
+- 2.8 triệu/tháng
+- 25m²
+- Quận Sơn Trà, Đà Nẵng
+- 1 ngày trước
+Cho thuê phòng trọ ở trung tâm thành phố
+- 1.8 triệu/tháng
+- 17m²
+- Quận Hải Châu, Đà Nẵng
+- 2 ngày trước
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+29/52
+THỰC HÀNH WEB SCRAPING
+❑ Bóc tách dữ liệu web
+▪ Biểu thức chính quy (RegEx - Regular Expressions)
+‐ Ví dụ 2.3: bóc tách dữ liệu trên web nhatro123.com. Nội dung cần lấy: tiêu đề, đơn giá, diện tích, 
+nơi cho thuê, ngày đăng. Ghi nội dung vào file NhaTro123.txt.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter2/Exam23.py
+import re
+import os
+import requests
+url="https://phongtro123.com/tinh-thanh/da-nang/"
+html = requests.get(url).text
+TieuDe=re.findall('<h3 class="post-title"><a.*?">(.*?)</a></h3>', html)
+DonGia=re.findall('<span class="post-price">(.*?)</span>', html)
+DienTich=re.findall('<span class="post-acreage">(.*?)</span>', html)
+DiaChi=re.findall('<span class="post-location"><a.*?">(.*?)</a></span>', html)
+NgayDang=re.findall('<time class="post-time" title=.*?">(.*?)</time>', html)
+30/52
+THỰC HÀNH WEB SCRAPING
+❑ Bóc tách dữ liệu web
+▪ Biểu thức chính quy (RegEx - Regular Expressions)
+‐ Bài tập: Sử dụng RegEx để bóc tách dữ liệu từ https://philong.com.vn/may-tinh-xach-tay.html. Nội 
+dung cần lấy: Tên sản phẩm, Mô tả, Giá bán, Thông tin khuyến mại.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+31/52
+THỰC HÀNH WEB SCRAPING
+❑ Bóc tách dữ liệu web
+▪ Thư viện Beautiful Soup và html5lib
+‐ Thư viện html5lib hỗ trợ hoàn thiện code HTML trước khi đưa vào bóc tách dữ liệu với Beautiful 
+Soup 
+‐ Cài đặt thư viện
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+pip install beautifulsoup4
+pip install html5lib 
+Tham khảo thêm:
+- https://beautiful-soup-4.readthedocs.io/en/latest/
+- https://codelearn.io/sharing/web-crawling-voi-beautifulsoup4-python
+- https://viblo.asia/p/web-crawling-voi-thu-vien-beautifulsoup-1VgZvNGOZAw
+- https://howkteam.vn/d/thu-vien-beautiful-soup-460
+32/52
+THỰC HÀNH WEB SCRAPING
+❑ Bóc tách dữ liệu web
+▪ Thư viện Beautiful Soup và html5lib
+‐ Ví dụ 2.4a: sử dụng bộ parser của Beautiful Soup
+from bs4 import BeautifulSoup
+broken_html = '<ul><li>Coffee<li>Tea</li><li>Milk</li></ul>'
+soup = BeautifulSoup(broken_html, 'html.parser')
+fixed_html = soup.prettify()
+print(fixed_html)
+<ul>
+<li>Coffee
+<li>Tea</li>
+<li>Milk</li>
+</ul>
+<ul>
+<li>Coffee
+<li>Tea</li>
+<li>Milk</li>
+</ul>
+Input Output
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Lỗi, thiếu thẻ 
+</li> đóng
+Không khắc 
+phục được lỗi
+Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter2/Exam24a.py
+33/52
+THỰC HÀNH WEB SCRAPING
+❑ Bóc tách dữ liệu web
+▪ Thư viện Beautiful Soup và html5lib
+‐ Ví dụ 2.4b: sử dụng bộ parser của html5lib
+from bs4 import BeautifulSoup
+broken_html = '<ul><li>Coffee<li>Tea</li><li>Milk</li></ul>'
+soup = BeautifulSoup(broken_html, 'html5lib')
+fixed_html = soup.prettify()
+print(fixed_html)
+<ul>
+<li>Coffee
+<li>Tea</li>
+<li>Milk</li>
+</ul>
+<ul>
+<li>Coffee</li>
+<li>Tea</li>
+<li>Milk</li>
+</ul>
+Input Output
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Lỗi, thiếu thẻ 
+</li> đóng
+Đã tự động 
+sửa được lỗi
+Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter2/Exam24b.py
+34/52
+THỰC HÀNH WEB SCRAPING
+❑ Bóc tách dữ liệu web
+▪ Thư viện Beautiful Soup và html5lib
+‐ Ví dụ 2.5a: Bóc tách dữ liệu thông tin trên một trang web. Các thông tin cần lấy: tiêu đề, đơn giá, 
+diện tích, nơi cho thuê, ngày đăng → ghi kết quả vào file NhaTro123.txt
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+ Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter2/Exam25a.py
+url="https://phongtro123.com/tinh-thanh/da-nang"
+html = requests.get(url).text
+#Tối ưu hóa code HTML bằng thư viện html5lib 
+soup = BeautifulSoup(html, 'html5lib')
+#Sử dụng thư viện BeautifulSoup để bóc tách dữ liệu
+TieuDe = soup.find_all("h3",class_="post-title")
+DonGia = soup.find_all("span",class_="post-price")
+DienTich = soup.find_all("span",class_="post-acreage")
+DiaChi = soup.find_all("span",class_="post-location")
+NgayDang = soup.find_all("time",class_="post-time")
+str=""
+for i in range(len(TieuDe)):
+str+=TieuDe[i].text + "\n"
+str+="- " + DonGia[i].text + "\n"
+str+="- " + DienTich[i].text + "\n"
+str+="- " + DiaChi[i].text + "\n"
+str+="- " + NgayDang[i].text + "\n"
+print(str)
+35/52
+THỰC HÀNH WEB SCRAPING
+❑ Bóc tách dữ liệu web
+▪ Thư viện Beautiful Soup và html5lib
+‐ Ví dụ 2.5c: Bóc tách dữ liệu lấy thông tin dự báo thời tiết từ google theo tên thành phố.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter2/Exam25c.py
+36/52
+THỰC HÀNH WEB SCRAPING
+❑ Bóc tách dữ liệu web
+▪ Thư viện Beautiful Soup và html5lib
+‐ Bài tập: Sử dụng Beautiful Soup và html5lib, bóc tách dữ liệu từ: https://philong.com.vn/may-tinh-
+xach-tay.html. Nội dung cần lấy: Tên sản phẩm, Mô tả, Giá bán, Thông tin khuyến mại. → ghi kết 
+quả vào file PhiLong_Laptop.txt
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+37/52
+THỰC HÀNH WEB SCRAPING
+❑ Bóc tách dữ liệu web
+▪ Thư viện Beautiful Soup và html5lib
+‐ Ví dụ 2.5b: Bóc tách dữ liệu trên nhiều trang, Nguồn dữ liệu: https://phongtro123.com/tinh-thanh/da-nang
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Lấy link tự động ở các 
+trang web có phân trang
+Cách 1: Sử dụng Biểu thức chính quy để quét link
+Cách 2: Dựa trên quy tắc cấu trúc url để tạo link
+Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter2/Exam25b.py
+38/52
+THỰC HÀNH WEB SCRAPING
+❑ Bóc tách dữ liệu web
+▪ Thư viện Beautiful Soup và html5lib
+‐ Bài tập: xây dựng tập hyperlink để chuẩn bị cho thu thập dữ liệu, Nguồn dữ liệu: 
+https://truyenfull.vn/the-loai/kiem-hiep
+• Cách 1: Sử dụng Biểu thức chính quy để quét link
+• Cách 2: Dựa trên quy tắc cấu trúc url để tạo link
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+39/52
+THỰC HÀNH WEB CRAWLING
+❑ Quy trình Crawling một website
+Source: https://limeproxies.netlify.app/blog/crawling-vs-scraping
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+40/52
+THỰC HÀNH WEB CRAWLING
+❑ Crawling nội dung một trang web
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+import requests
+from bs4 import BeautifulSoup
+url="https://vnexpress.net/seoul-e-land-vs-cheongju-4576178.html"
+# Lấy mã nguồn của trang
+html = requests.get(url).text
+print(html)
+# Lấy phần nội dung văn bản của trang
+texts = BeautifulSoup(html, 'html.parser').get_text()
+print(texts)
+41/52
+THỰC HÀNH WEB CRAWLING
+❑ Crawling nội dung một trang web
+▪ Một số trang chặn không cho thu thập dữ liệu
+‐ Ví dụ: 
+• https://laodong.vn/giao-thong/cong-an-ha-noi-them-giai-phap-manh-tai-xe-ma-men-kho-ne-chot-
+1152791.ldo
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+42/52
+THỰC HÀNH WEB CRAWLING
+❑ Crawling toàn bộ nội dung website lấy link từ file .rss
+▪ Ví dụ 2.6: Lấy link từ file .rss, lưu mã nguồn HTML của trang ở dạng file .html, tên file là đường link.
+▪ Nguồn dữ liệu: https://vnexpress.net/rss/the-thao.rss
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter2/Exam26.py
+43/52
+THỰC HÀNH WEB CRAWLING
+❑ Crawling toàn bộ nội dung website lấy link từ file .rss
+▪ Ví dụ 2.7: Lấy link từ file .rss, bóc tách nội dung văn bản của trang lưu ở dạng file .txt, tên file là đường link.
+▪ Nguồn dữ liệu: https://vnexpress.net/rss/the-thao.rss
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter2/Exam26.py
+44/52
+THỰC HÀNH WEB CRAWLING
+❑ Crawling toàn bộ nội dung trang web từ file .rss
+▪ Bài tập: Lấy link từ file .rss, nguồn dữ liệu:
+A. Báo Thanh Niên: https://thanhnien.vn/rss/kinh-te.rss
+B. Báo Tuổi Trẻ: https://tuoitre.vn/rss/kinh-doanh.rss
+C. Báo Tinh Tế: https://tinhte.vn/rss/
+D. Báo Trải Nghiệm Số: https://trainghiemso.vn/feed/
+E. Báo VTC: https://vtcnews.vn/rss/suc-khoe.rss
+F. Báo Dân Việt: https://danviet.vn/rss/doi-song-1190.rss
+G. Báo CafeBiz: https://cafebiz.vn/rss/xa-hoi.rss
+Câu 1. Lưu mã nguồn HTML của trang ở dạng file .html, tên file là đường link.
+Câu 2. Bóc tách nội dung văn bản của trang lưu ở dạng file .txt, tên file là đường link.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+45/52
+Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter2/Exam27.py
+THỰC HÀNH WEB CRAWLING
+❑ Crawling nội dung website từ hyperlink trên website
+▪ Ví dụ 2.8: Tự động quét hyperlink trên website, lấy toàn bộ thẻ HTML lưu ở dạng file .html, tên file là đường 
+link của trang web. Nguồn dữ liệu: https://vnexpress.net/
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+46/52
+Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter2/Exam28.py
+MỘT SỐ NGUỒN DỮ LIỆU VĂN BẢN TIẾNG VIỆT
+▪ Large-scale Vietnamese News Corpus (Link)
+▪ Binhvq News Corpus (Link)
+▪ ViWiKi (Link)
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+47/52
+ĐỌC THÊM VỀ NHÀ
+- Chapter 8: Scrapy (R1 - P .154)
+- Chapter 5. Scrapy (R2 - P .92)
+- Chapter 6. Storing Data (R2- P .115)
+- Chapter 6: Interacting with Forms (R1 – P119)
+- Chapter 10. Crawling Through Forms and Logins (R2- P .195)
+- Chapter 4: Concurrent Downloading (R1 – P .81)
+- Chapter 16. Web Crawling in Parallel (R2- P .302)
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+48/52
+BÀI TẬP ÔN TẬP - THỰC HÀNH NHÓM
+Tham khảo tài liệu [R3] để thực hiện các bài tập sau:
+Bài 1. Scraping Hacker News (P .199)
+Bài 2. Quotes to Scrape (P .202)
+Bài 3. Books to Scrape (P .206)
+Bài 4. Scraping and Visualizing IMDB Ratings (P .220)
+Bài 5. Sentiment Analysis of Scraped Amazon Reviews (P .241)
+Bài 6. Scraping and Analyzing News Articles (P .252)
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+49/52
+FINAL LAB - THỰC HÀNH NHÓM
+Bài tập theo nhóm, thực hiện các yêu cầu sau:
+Code Python được thực hiện trên Jupyter NoteBook.
+Nguồn dữ liệu: https://vov.gov.vn/Rss/RssChuyende?pageSize=&chuyendeId=14
+Câu 1. Xây dựng tập hyperlink chuyển trang, lưu vào file Cau1.txt.
+Câu 2. Xây dựng tập hyperlink của các bài báo trên trang, lưu vào file Cau2.txt;
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+50/52
+FINAL LAB - THỰC HÀNH NHÓM
+Bài tập theo nhóm, thực hiện các yêu cầu sau:
+Nguồn dữ liệu: https://vov.gov.vn/Rss/RssChuyende?pageSize=&chuyendeId=14
+Câu 3. Bóc tách các nội dung, gồm: Tiêu đề bài báo, Tóm tin, Ngày giờ đăng bài, Nguồn
+tin. Lưu vào 1 file đặt tên Cau3.txt.
+Câu 4. Lưu toàn bộ mã nguồn HTML của trang vào file .html, tên file là tên đường link.
+Câu 5. Lưu toàn bộ nội dung văn bản của trang vào file .txt, tên file là đường link. Chỉ bóc
+tách phần tiêu đề và nội dung bài báo.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+51/52
+FINAL LAB - THỰC HÀNH NHÓM
+Yêu cầu: Tạo thư mục có tên \<STT1>_<STT2>_<STT3>, lưu toàn bộ bài làm vào thư mục này. Sau 
+khi hoàn thành, SV zip/rar thư mục STT và nộp file này lên elearning.
+Vi dụ:
+\5_15_20
+\Cau1
+\Cau1.ipynb
+\Cau1.txt
+\Cau2
+\Cau2.ipynb
+\Cau2.txt
+\Cau3
+\Cau3.ipynb
+\Cau3.txt
+\Cau4
+\Cau4.ipynb
+\Data (các file .html lưu vào thư mục này)
+\Cau5
+\Cau5.ipynb
+\Data (các file .txt lưu vào thư mục này)
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+52/52

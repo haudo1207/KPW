@@ -1,0 +1,2 @@
+[spam] Congratulations! You have won a free prize, call now to claim your reward
+[ham] Hey, are we still meeting for lunch tomorrow?

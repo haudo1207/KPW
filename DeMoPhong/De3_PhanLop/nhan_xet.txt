@@ -1,0 +1,2 @@
+Mo hinh NaiveBayes co F1=0.9471, cao hon mo hinh con lai, nen duoc chon de du doan cau moi.
+Du lieu co {'ham': 4516, 'spam': 653}, mat can bang nhan ro ret (spam it hon ham nhieu), can luu y khi danh gia Accuracy don le.

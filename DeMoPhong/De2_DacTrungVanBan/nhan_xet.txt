@@ -1,0 +1,11 @@
+So van ban: 172 | K chon theo Silhouette: 7
+
+Cum 0 (30 van ban): tu noi bat: uống, xe, đồ, nhân_viên, đẹp, quán, hàng, ko
+Cum 1 (37 van ban): tu noi bat: món, quán, giá, tiền, bình_thường, ngon, ko, nướng
+Cum 2 (46 van ban): tu noi bat: ko, cua, đi, gọi, phục_vụ, quán, món, thịt
+Cum 3 (13 van ban): tu noi bat: giá, chủ, chất_lượng, dĩa, khó_chịu, mua, thân_thiện, dac_biệt
+Cum 4 (8 van ban): tu noi bat: phòng, đầu, bàn, mua, ko, off, thất_vọng, giao
+Cum 5 (9 van ban): tu noi bat: ng, nh, mì, tặng, mua, hồ, tạ, thấ_y
+Cum 6 (29 van ban): tu noi bat: bánh, ngon, lắm, đông, quán, hơi, ko, trứng
+
+Luu y chat luong du lieu: file 11509.txt (d0) trong du lieu goc bi loi encoding (dau cach chen truoc dau thanh), nen sau tien xu ly van con mot vai token bi tach du. Day la loi co san trong file goc, khong phai loi code xu ly.

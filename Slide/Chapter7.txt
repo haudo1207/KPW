@@ -1,0 +1,548 @@
+BÀI GIẢNG 
+KHAI PHÁ DỮ LIỆU WEB
+CHƯƠNG 7.HỆ GỢI Ý
+(RECOMMENDATION SYSTEMS)
+NGUYỄN THÀNH THỦY
+BỘ MÔN TIN HỌC QUẢN LÝ
+TRƯỜNG ĐẠI HỌC KINH TẾ, ĐẠI HỌC ĐÀ NẴNG
+THUYNT@DUE.EDU.VN
+NỘI DUNG
+ Tổng quan về Hệ gợi ý;
+ Hệ gợi ý dựa trên nội dung;
+ Hệ gợi ý dựa trên lọc cộng tác;
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+2
+TÀI LIỆU ĐỌC THÊM
+ Machine Learning Cơ bản, Vũ Hữu Tiệp
+- Content-based https://machinelearningcoban.com/.../contentbasedrecommendersys/
+- Collaborative filtering https://machinelearningcoban.com/.../collaborativefiltering/
+ Machine Learning, by Andrew Ng
+- Recommender Systems https://youtu.be/giIXNoiqO_U
+- Content Based Recommendations https://youtu.be/9siFuMMHNIA
+- Collaborative Filtering https://youtu.be/9AP-DgFBNP4
+- Collaborative Filtering Algorithm https://youtu.be/YW2b8La2ICo
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+3
+TỔNG QUAN VỀ HỆ GỢI Ý
+ Khái niệm
+ Hệ gợi ý/ Hệ thống khuyến nghị (RS - Recommendation Systems) là một phần quan trọng
+của lĩnh vực Học máy và Trí tuệ nhân tạo;
+ Mục đích chính của RS là giúp người dùng tìm kiếm và khám phá các sản phẩm hoặc nội
+dung mà họ có thể quan tâm đến, dựa trên lịch sử và hành vi của người dùng;
+ Có hai thực thể chính trong một RS là user (người dùng) và item (sản phẩm). Ví dụ, bộ
+phim, bài hát, cuốn sách,… Mục đích chính của RS là dự đoán mức độ quan tâm của một
+user với một item nào đó, qua đó có chiến lược khuyến nghị phù hợp.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Image Source: https://www.be-terna.com/.../Figure_4_Example_of_collaborative_filtering.png
+4
+TỔNG QUAN VỀ HỆ GỢI Ý
+ Khái niệm
+ Có 06 phương pháp khuyến nghị cơ bản:
+‐ Dựa trên nội dung (content-based);
+‐ Dựa trên lọc cộng tác (collaborative filtering);
+‐ Dựa trên sự phổ biến (popularity);
+‐ Dựa trên sự liên kết (association);
+‐ Dựa trên đặc tính người dùng (demographics);
+‐ Dựa trên danh tiếng (reputation);
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+5
+TỔNG QUAN VỀ HỆ GỢI Ý
+ Các ứng dụng của Hệ gợi ý
+ Thương mại điện tử: Hệ gợi ý được sử dụng để đề xuất sản phẩm cho khách hàng, nâng cao trải
+nghiệm mua sắm và tăng doanh số bán hàng.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Amazon: gợi ý những 
+cuốn sách thường 
+được mua kèm
+6
+TỔNG QUAN VỀ HỆ GỢI Ý
+ Các ứng dụng của Hệ gợi ý
+ Điện ảnh và truyền hình: Hệ gợi ý được sử dụng để đề xuất phim và chương trình truyền hình cho
+người dùng, giúp họ tìm kiếm và phát hiện nội dung mới phù hợp với sở thích của mình.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Youtube: gợi ý những
+bộ phim cùng loại, có
+cùng diễn viên hoặc
+nhiều người đã xem;
+7
+TỔNG QUAN VỀ HỆ GỢI Ý
+ Các ứng dụng của Hệ gợi ý
+ Âm nhạc: Hệ gợi ý được sử dụng để đề xuất bài hát và album cho người dùng, giúp họ khám phá
+những nghệ sĩ mới và mở rộng sở thích âm nhạc của mình.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Spotify: gợi ý những 
+bài hát cùng loại, có 
+cùng ca sĩ hoặc nhiều 
+người đã nghe;
+8
+TỔNG QUAN VỀ HỆ GỢI Ý
+ Các ứng dụng của Hệ gợi ý
+ Du lịch: Hệ gợi ý được sử dụng để đề xuất địa điểm du lịch và chương trình tham quan cho khách
+hàng, giúp họ tìm kiếm và khám phá những địa điểm mới và thú vị.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+booking: gợi ý những 
+khách sạn cho khách 
+hàng;
+9
+TỔNG QUAN VỀ HỆ GỢI Ý
+ Các ứng dụng của Hệ gợi ý
+ Sở thích cá nhân: Hệ gợi ý được sử dụng để đề xuất các sản phẩm, nội dung, hoạt
+động và sự kiện phù hợp với sở thích và nhu cầu cá nhân của người dùng, như thể
+thao, sách, thực phẩm,…
+ Dịch vụ tài chính: Hệ gợi ý được sử dụng để đề xuất sản phẩm tài chính và đầu tư
+cho khách hàng, giúp họ tìm kiếm và chọn lựa các sản phẩm tài chính phù hợp với
+mục tiêu đầu tư của mình;
+ Giáo dục: Hệ gợi ý được sử dụng để đề xuất các khóa học và tài liệu giáo dục phù
+hợp với sở thích và nhu cầu học tập của người dùng;
+ Y tế: Hệ gợi ý được sử dụng để đề xuất các sản phẩm y tế và chăm sóc sức khỏe cho
+người dùng, giúp họ tìm kiếm và chọn lựa các sản phẩm phù hợp với nhu cầu sức
+khỏe của mình;
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+10
+MA TRẬN UTILITY MATRIX
+ Khái niệm
+ Utility Matrix: ma trận mối quan hệ / ma trận tiện ích / ma trận users – items, là
+một ma trận mà mỗi hàng tương ứng với một user (người dùng) và mỗi cột tương
+ứng với một item (sản phẩm);
+ UM (Utility Matrix) chứa thông tin về mối quan hệ của user về các item, dựa trên
+mức độ quan tâm của user đối với item tương ứng (số lần mua hàng, số lượt click,
+thời gian xem, số lần tìm kiếm,…), điểm đánh giá (review và rating),…
+ UM giữ vai trò quan trọng trong xây dựng RS và được sử dụng trong hầu hết các
+phương pháp khuyến nghị phổ biến;
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+11
+MA TRẬN UTILITY MATRIX
+ Khái niệm
+ Ví dụ, Hệ gợi ý bài hát:
+‐ Có 6 người dùng (user: A, B, C, D, E, F), và có 5 bài hát (item);
+‐ Mỗi người dùng sẽ đánh giá các bài hát bằng thang đo từ 0 đến 5 sao;
+‐ Có thể có một số bài hát người dùng không đánh giá (được ký hiệu bằng dấu ?);
+‐ Nhiệm vụ của RS là phải điền giá trị phù hợp vào các ô có dấu ?;
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Source: Machine Learing Cơ bản, Vũ Hữu Tiệp
+12
+MA TRẬN UTILITY MATRIX
+ Xây dựng UM
+ Dựa trên kết quả đánh giá (review hoặc rating) của user với các item sau khi trải
+nghiệm (mua, xem, sử dụng, …);
+ Dựa trên hành vi của user;
+‐ Lịch sử mua hàng trên hệ thống bán hàng online (Amazon, Shopee, Tiki,…);
+‐ Số lần xem một video, nghe một bài hát (Youtube, Spotify, Netflix, …);
+‐ Lịch sử xem các bài báo điện tử;
+‐ Số lượt like/dislike, comment, tương tác trên mạng xã hội (facebook, twitter,…);
+‐ …
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+13
+HỆ GỢI Ý DỰA TRÊN NỘI DUNG
+ Khái niệm
+ Hệ gợi ý dựa trên nội dung (Content-based system), là phương pháp khuyến nghị dựa
+trên đặc tính hoặc thông tin về nội dung của sản phẩm đó;
+ Nó đánh giá sự tương đồng giữa các mục hoặc sản phẩm dựa trên các đặc trưng hoặc
+thuộc tính của chúng, và đề xuất các mục hoặc sản phẩm có tính tương đồng cao với
+những mục hoặc sản phẩm mà người dùng đã thích trước đó;
+ Mô hình dựa trên nội dung hoạt động theo giả định rằng những gì khách hàng thích/mua
+trong quá khứ, có thể sẽ được thích/mua trong tương lai;
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE Image Source: https://cdn-gcp.new.marutitech.com/..._engine_2_63a641ad68.png
+14
+HỆ GỢI Ý DỰA TRÊN NỘI DUNG
+ Khái niệm
+ Xem ví dụ về Jelena, cô ta đã mua một số mặt hàng trực tuyến:
+‐ Đầu tiên, mua một chiếc váy màu hồng;
+‐ Vài ngày sau, mua một chiếc áo phông màu hồng;
+‐ Sau đó là đôi giày cao gót màu hồng;
+‐ Và sau đó là một chiếc mũ màu hồng;
+Một đặc điểm chung mà tất cả các mặt hàng đã mua là màu hồng. Vì vậy, theo cách tiếp cận dựa trên
+nội dung, chúng tôi sẽ đề xuất một chiếc váy màu hồng cho Jelena tiếp theo.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+ Source: https://www.be-terna.com/insights/... never-known-but-always-wanted-to
+15
+HỆ GỢI Ý DỰA TRÊN NỘI DUNG
+ Khái niệm
+ Ưu điểm: độc lập với hành vi của người dùng, do đó có thể đề xuất các sản phẩm
+mới mà người dùng chưa từng biết đến;
+ Hạn chế: có thể bị hạn chế bởi việc thu thập và phân tích thông tin về nội dung sản
+phẩm, và có thể không đưa ra được những khuyến nghị chính xác nếu thông tin về
+nội dung không đủ hoặc không chính xác;
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+16
+HỆ GỢI Ý DỰA TRÊN NỘI DUNG
+ Xây dựng Hệ gợi ý dựa trên nội dung
+ Trong hệ thống Content-based (tức dựa trên nội dung của mỗi item), chúng ta cần
+xây dựng một bộ hồ sơ (profile) cho mỗi item;
+ Profile được biểu diễn dưới dạng các vector đặc trưng;
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Image Source: https://thingsolver.com/wp-content/uploads/h6-1024x434.png
+17
+HỆ GỢI Ý DỰA TRÊN NỘI DUNG
+ Xây dựng Hệ gợi ý dựa trên nội dung
+ Ví dụ, xét bài toán gợi ý phim dựa trên nội dung và xếp hạng của người dùng
+‐ Một hệ thống phát hành phim online, cho phép người dùng truy cập và xem phim
+trực tuyến;
+‐ Hệ thống đã ghi nhận số lượt xem một bộ phim, lượt tìm kiếm, số lần click vào bộ
+phim hoặc like một bộ phim sau khi xem;
+‐ Cần xây dựng Hệ gợi ý cho người dùng (cá nhân hóa), dựa trên lịch sử sử dụng, hệ
+thống sẽ đề xuất những bộ phim có độ tương đồng cao dựa trên nội dung của bộ
+phim mà người dùng đã xem hoặc tương tác;
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Source:
+- Content-based Recommender System, by Mehmet Toprak: https://medium.com/@toprak.mhmt/content-based-recommender-system-bdfc60b1bee8
+- Video Content based Recommender Systems: https://www.youtube.com/watch?v=YMZmLx-AUvY
+18
+HỆ GỢI Ý DỰA TRÊN NỘI DUNG
+ Xây dựng Hệ gợi ý dựa trên nội dung
+ Ví dụ, xét bài toán gợi ý phim dựa trên nội dung và xếp hạng của người dùng
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Image Source: https://miro.medium.com/v2/resize:fit:1400/format:webp/1*H_MMnrpLQrqTSJHdDOCMoA.png
+19
+HỆ GỢI Ý DỰA TRÊN NỘI DUNG
+ Xây dựng Hệ gợi ý dựa trên nội dung
+ Ví dụ, xét bài toán gợi ý phim dựa trên nội dung và xếp hạng của người dùng
+‐ Giả sử ta có 06 bộ phim, thuộc các thể loại 04 thể loại: Adventure, Super hero, Comedy, Sci-Fi
+(Phiêu lưu, Siêu anh hùng, Hài kịch, Khoa học viễn tưởng);
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Image Source: https://miro.medium.com/v2/resize:fit:828/format:webp/1*yZ0Xe4rvSwrt3BRuLKNvKg.png
+20
+HỆ GỢI Ý DỰA TRÊN NỘI DUNG
+ Xây dựng Hệ gợi ý dựa trên nội dung
+ Ví dụ, xét bài toán gợi ý phim dựa trên nội dung và xếp hạng của người dùng
+‐ Giả sử một người dùng (UserX) đã xếp hạng 03 bộ phim như bảng sau;
+‐ Nhiệm vụ của RS là giới thiệu một trong 03 bộ phim ứng cử viên cho người dùng
+này. Để đạt được điều này, chúng ta phải xây dựng hồ sơ người dùng (User’s
+Profile);
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Bảng 1: Xếp hạng của UserXBảng 2: Thể loại của 06 bộ phim
+21
+HỆ GỢI Ý DỰA TRÊN NỘI DUNG
+ Xây dựng Hệ gợi ý dựa trên nội dung
+ Ví dụ, xét bài toán gợi ý phim dựa trên nội dung và xếp hạng của người dùng
+‐ Xây dựng User’s Profile
+‐ Bảng 3: là ma trận Thể loại có trọng số (rating của UserX), thể hiện mức độ quan tâm/sở thích của
+UserX với 03 bộ phim trên;
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Bảng 1: Xếp hạng của UserX
+Bảng 2: Thể loại của 03 bộ phim
+Bảng 3: Kết quả tích của 2 ma trận Bảng 1 và Bảng 2
+Bảng 1
+ Bảng 2 Bảng 3
+X =
+22
+Ma trận Thể loại có trọng số
+ Xây dựng Hệ gợi ý dựa trên nội dung
+ Ví dụ, xét bài toán gợi ý phim dựa trên nội dung và xếp hạng của người dùng
+‐ Xây dựng User’s Profile
+• User’s Profile là một vector, được chuẩn hóa từ ma trận Thể loại có trọng số;
+• Thuật toán chuẩn hóa có thể được lựa chọn sao cho mô hình gợi ý thu được là tốt nhất;
+HỆ GỢI Ý DỰA TRÊN NỘI DUNG
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+X =
+Vector User’s Profile: đã được chuẩn 
+hóa từ ma trận Thể loại có trọng số.
+23
+ Xây dựng Hệ gợi ý dựa trên nội dung
+ Ví dụ, xét bài toán gợi ý phim dựa trên nội dung và xếp hạng của người dùng
+‐ Xây dựng User’s Profile
+• Gọi Y=[yij] với yij là phần tử ở dòng thứ i, ở cột j trong ma trận Thể loại có trọng số nxm;
+• Gọi U=[u1, u2, u3, … um] là vector User’s Profile;
+HỆ GỢI Ý DỰA TRÊN NỘI DUNG
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+X =
+U
+Y
+𝑢𝑖 =
+σ𝑗=1 𝑛 𝑦𝑖𝑗
+σ𝑘=1 𝑚 σ𝑗=1 𝑛 𝑦𝑘𝑗
+24
+Ma trận Thể loại có trọng số
+Recommendation Matrix
+ Xây dựng Hệ gợi ý dựa trên nội dung
+ Ví dụ, xét bài toán gợi ý phim dựa trên nội dung và xếp hạng của người dùng
+‐ Xây dựng Item’s Profile và Ma trận khuyến nghị
+‐ Dựa trên Ma trận khuyến nghị để gợi ý bộ phim mà UserX có thể thích (có độ tương đồng cao);
+HỆ GỢI Ý DỰA TRÊN NỘI DUNG
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+X
+=
+User’s Profile
+Movies Matrix Weighted Movies Matrix
+25
+Item’s Profile Ma trận khuyến nghị
+ Xây dựng Hệ gợi ý dựa trên nội dung
+ Ví dụ, xét bài toán gợi ý phim dựa trên nội dung và xếp hạng của người dùng
+‐ Mô hình này có hạn chế là chỉ đề xuất những thể loại phim mà người dùng đã từng xem và không
+đề xuất những thể loại mới.
+HỆ GỢI Ý DỰA TRÊN NỘI DUNG
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Image Source: https://miro.medium.com/v2/resize:fit:1400/format:webp/1*IRX3vKquDET21pabPxZF1g.png
+26
+ Bài tập 1
+ Xây dựng ma trận khuyến nghị cho bài toán bán hàng online như sau:
+‐ Bảng 1: Cho 05 mặt hàng, mỗi mặt hàng có 05 đặc trưng (đã được chuẩn hóa về dạng số từ 0  1);
+‐ Bảng 2: Cho dữ liệu về rating của một UserX khi mua 03 sản phẩm;
+HỆ GỢI Ý DỰA TRÊN NỘI DUNG
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Bảng 1
+Bảng 2
+27
+ Bài tập 2
+ Xây dựng ma trận khuyến nghị cho bài toán gợi ý bài hát:
+‐ Bảng 1: Cho 05 bài hát, mỗi bài hát có 04 đặc trưng (đã được chuẩn hóa về dạng số từ 0  1);
+‐ Bảng 2: Cho dữ liệu về rating của một UserX khi nghe 03 bài hát;
+HỆ GỢI Ý DỰA TRÊN NỘI DUNG
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Bảng 1
+Bảng 2
+28
+ Khái niệm
+ Hệ gợi ý dựa trên lọc cộng tác (CF - Collaborative Filtering) là một phương pháp
+gợi ý sản phẩm, dịch vụ hoặc nội dung dựa trên hành vi của người dùng;
+ CF sử dụng thông tin về sở thích của người dùng để tìm kiếm và đề xuất các mục
+tương tự mà những người dùng khác đã thích trước đó;
+‐ Ví dụ về hệ thống CF của Netflix: sử dụng dữ liệu về những bộ phim mà người
+dùng đã xem và đánh giá để đề xuất các bộ phim tương tự mà người dùng có thể
+thích;
+ Ưu điểm: Hệ thống CF có thể đưa ra các gợi ý chính xác và theo đúng sở thích của
+người dùng;
+ Hạn chế: Hệ thống CF không thể đề xuất các sản phẩm mới hoặc gợi ý đúng sở
+thích của người dùng mới;
+HỆ GỢI Ý DỰA TRÊN LỌC CỘNG TÁC
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+29
+ Các phương pháp gợi ý dựa trên lọc cộng tác
+ User-Based Collaborative Filtering: Phương pháp này đánh giá sự tương đồng
+giữa các người dùng của họ và đưa ra gợi ý dựa trên sở thích của những người
+dùng tương tự;
+ Item-Based Collaborative Filtering: Phương pháp này đánh giá sự tương đồng
+giữa các sản phẩm và đưa ra gợi ý dựa trên các sản phẩm tương tự mà người
+dùng đã đánh giá cao;
+ Matrix Factorization: Phương pháp này sử dụng các kỹ thuật toán học để phân tích
+ma trận đánh giá của người dùng và sản phẩm, đưa ra gợi ý dựa trên các đặc
+trưng ẩn này.
+ Deep Learning: Phương pháp này sử dụng các mô hình mạng nơ-ron để học cách
+đưa ra gợi ý dựa trên dữ liệu đầu vào. Các mô hình Deep Learning có thể học được
+các kết hợp phức tạp của các thuộc tính và sở thích của người dùng để đưa ra các
+gợi ý chính xác hơn.
+HỆ GỢI Ý DỰA TRÊN LỌC CỘNG TÁC
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+30
+ User-Based Collaborative Filtering
+ Phương pháp này đánh giá sự tương đồng giữa các người dùng của họ và đưa ra
+gợi ý dựa trên sở thích của những người dùng tương tự;
+HỆ GỢI Ý DỰA TRÊN LỌC CỘNG TÁC
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+31
+Image Source: https://www.researchgate.net/publication/../The-collaborative-filtering-algorithms-a-user-based-b-item-based.png
+ User-Based Collaborative Filtering
+Ví dụ, bài toán gợi ý phim dựa trên mức độ ưa thích của người xem:
+‐ Có 07 Users (người xem) được ký hiệu ui (i=0..6);
+‐ Có 05 Items (bộ phim) được ký hiệu từ ij (j=0..4);
+‐ Giao giữa dòng i và cột j là điểm đánh giá (user rating) của ui với ij;
+‐ Những ô ký hiệu bởi dấu ? , thể hiện bộ phim đó chưa được người dùng tương ứng đánh giá;
+‐ Nhiệm vụ của bài toán là tìm giá trị thích hợp để điền vào các ô còn khuyết.
+HỆ GỢI Ý DỰA TRÊN LỌC CỘNG TÁC
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+32
+SV tham khảo file bài giải >> Bài giải Excel
+ User-Based Collaborative Filtering
+Ví dụ, bài toán gợi ý phim dựa trên mức độ ưa thích của người xem:
+ Bước 1: Xác định giá trị rating trung bình của mỗi user trên toàn bộ các Items
+HỆ GỢI Ý DỰA TRÊN LỌC CỘNG TÁC
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+33
+
+ User-Based Collaborative Filtering
+Ví dụ, bài toán gợi ý phim dựa trên mức độ ưa thích của người xem:
+ Bước 2: Xây dựng ma trận UM chuẩn hóa (normalized utility matrix)
+- Ở mỗi ô = giá trị rating trừ giá trị rating trung bình của mỗi User;
+- Ví dụ: y00 = 5 – 3.25 = 1.75
+- Những giá trị khuyết được gán bằng 0;
+HỆ GỢI Ý DỰA TRÊN LỌC CỘNG TÁC
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+34
+
+ User-Based Collaborative Filtering
+Ví dụ, bài toán gợi ý phim dựa trên mức độ ưa thích của người xem:
+ Bước 3: Xây dựng ma trận độ tương tự giữa các User (User Similarity Matrix)
+‐ Độ tương tự giữa cặp user (u, v) được xác định bằng hàm Cosine Similarity:
+‐ Trong đó, u và v là 2 vector tương ứng với những sản phẩm mà hai người dùng này đã đánh giá.
+HỆ GỢI Ý DỰA TRÊN LỌC CỘNG TÁC
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+35
+𝒄𝒐𝒔𝒊𝒏𝒆_𝒔𝒊𝒎𝒊𝒍𝒂𝒓𝒊𝒕𝒚(𝒖, 𝒗) = 𝒖 . 𝒗 𝒖 ∗ 𝒗
+ User-Based Collaborative Filtering
+Ví dụ, bài toán gợi ý phim dựa trên mức độ ưa thích của người xem:
+‐ Giả sử có hai người dùng u và v, và mỗi người dùng đã đánh giá 5 sản phẩm khác nhau, với điểm
+đánh giá từ 1 đến 5. Bảng dưới đây cho thấy các điểm đánh giá của hai người dùng trên các sản
+phẩm này:
+‐ Ta có thể biểu diễn hai vector này như sau:
+u = [4, 2, 5, 3, 1]
+v = [3, 5, 4, 2, 4]
+HỆ GỢI Ý DỰA TRÊN LỌC CỘNG TÁC
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+36
+Sản phẩm Điểm đánh giá của người dùng u Điểm đánh giá của người dùng v
+A 4 3
+B 2 5
+C 5 4
+D 3 2
+E 1 4
+ User-Based Collaborative Filtering
+Ví dụ, bài toán gợi ý phim dựa trên mức độ ưa thích của người xem:
+‐ Giả sử có hai người dùng u và v,…
+u = [4, 2, 5, 3, 1]
+v = [3, 5, 4, 2, 4]
+‐ Tích vô hướng của hai vector u và v:
+(u . v) = (4*3 + 2*5 + 5*4 + 3*2 + 1*4) = 52
+‐ Độ dài của vector u:
+𝑢 = 42 + 22 + 52 + 32 + 12 = 55 = 7.42
+‐ Độ dài của vector v:
+𝑣 = 32 + 52 + 42 + 22 + 42 = 70 = 8.37
+HỆ GỢI Ý DỰA TRÊN LỌC CỘNG TÁC
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+37
+𝒄𝒐𝒔𝒊𝒏𝒆_𝒔𝒊𝒎𝒊𝒍𝒂𝒓𝒊𝒕𝒚(𝒖, 𝒗) = 𝒖 . 𝒗 𝒖 ∗ 𝒗
+𝒄𝒐𝒔𝒊𝒏𝒆_𝒔𝒊𝒎𝒊𝒍𝒂𝒓𝒊𝒕𝒚(𝒖, 𝒗) =
+𝒖 .𝒗
+𝒖 ∗ 𝒗 = 
+52
+7.42 ∗8.37 = 0.84
+ User-Based Collaborative Filtering
+Ví dụ, bài toán gợi ý phim dựa trên mức độ ưa thích của người xem:
+ Bước 3: Xây dựng ma trận độ tương tự giữa các User (User Similarity Matrix)
+HỆ GỢI Ý DỰA TRÊN LỌC CỘNG TÁC
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+38
+
+ User-Based Collaborative Filtering
+Ví dụ, bài toán gợi ý phim dựa trên mức độ ưa thích của người xem:
+ Bước 4: Hoàn thiện Ma trận UM chuẩn hóa với các giá trị còn khuyết
+‐ Xét giá trị rating của cặp (u1,i1), với k=2 (K-nearest neighbors – k là số user có độ tương đồng gần
+nhất). Các bước thực hiện:
+• Bước 4.1: Xác định các user đã đánh giá i1 , bao gồm (u0, u3, u5) (xem lại Ma trận UM, slide 31);
+• Bước 4.2: Mức độ tương tự của u1 với các user này là: (0.83, -0.40, -0.23) (xem lại Ma trận độ
+tương tự, slide 37). Với k=2, ta chọn được hai user (u0, u5) có độ tương đồng (0.83, -0.23);
+• Bước 4.3: Xác định các đánh giá (đã chuẩn hóa, slide 34) của u0 và u5 cho i1, là 0.75 và 0.5;
+• Bước 4.4: Dự đoán Rating(u1, i1), bằng công thức:
+- N(u, i) là tập hợp k user có độ tương đồng gần nhất.
+HỆ GỢI Ý DỰA TRÊN LỌC CỘNG TÁC
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+39
+
+ User-Based Collaborative Filtering
+Ví dụ, bài toán gợi ý phim dựa trên mức độ ưa thích của người xem:
+ Bước 4: Hoàn thiện Ma trận UM chuẩn hóa với các giá trị còn khuyết
+HỆ GỢI Ý DỰA TRÊN LỌC CỘNG TÁC
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+40
+Dự đoán Rating(u1, i1)
+
+ User-Based Collaborative Filtering
+Ví dụ, bài toán gợi ý phim dựa trên mức độ ưa thích của người xem:
+ Bước 4: Hoàn thiện Ma trận UM chuẩn hóa với các giá trị còn khuyết
+‐ Bước 4.5: Chuẩn hóa về thang 5, bằng cách cộng giá trị ở các cột uj với giá trị rating trung bình ở
+cột tương ứng (đã tính ở Bước 1);
+HỆ GỢI Ý DỰA TRÊN LỌC CỘNG TÁC
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+41
++
+ User-Based Collaborative Filtering
+Bài tập, thực hiện đầy đủ các bước để dự đoán các rating còn trống trong bảng sau
+bằng phương pháp User-Based Collaborative Filtering:
+HỆ GỢI Ý DỰA TRÊN LỌC CỘNG TÁC
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+42
+u0 u1 u2 u3 u4 u5
+i0 ? 2 1 ? 4 ?
+i1 5 4 ? 4 2 3
+i2 4 1 2 ? 5 ?
+i3 2 ? 4 2 1 4
+i4 1 5 5 1 ? 2
+ Item-Item Collaborative Filtering
+ Phương pháp này đánh giá sự tương đồng giữa các sản phẩm và đưa ra gợi ý dựa
+trên các sản phẩm tương tự mà người dùng đã đánh giá cao;
+HỆ GỢI Ý DỰA TRÊN LỌC CỘNG TÁC
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+43
+Image Source: https://www.researchgate.net/publication/../The-collaborative-filtering-algorithms-a-user-based-b-item-based.png
+ Item-Item Collaborative Filtering
+Ví dụ, bài toán gợi ý phim dựa trên mức độ ưa thích của người xem:
+‐ Có 07 Users (người xem) được ký hiệu ui (i=0..6);
+‐ Có 05 Items (bộ phim) được ký hiệu từ ij (j=0..4);
+‐ Giao giữa dòng i và cột j là điểm đánh giá (user rating) của ui với ij;
+‐ Những ô ký hiệu bởi dấu ? , thể hiện bộ phim đó chưa được người dùng tương ứng đánh giá;
+‐ Nhiệm vụ của bài toán là tìm giá trị thích hợp để điền vào các ô còn khuyết.
+HỆ GỢI Ý DỰA TRÊN LỌC CỘNG TÁC
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+44
+SV tham khảo file bài giải >> Bài giải Excel
+ Item-Item Collaborative Filtering
+Ví dụ, bài toán gợi ý phim dựa trên mức độ ưa thích của người xem:
+ Bước 1: Xác định giá trị rating trung bình của mỗi Item trên toàn bộ các User
+HỆ GỢI Ý DỰA TRÊN LỌC CỘNG TÁC
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+45
+
+ Item-Item Collaborative Filtering
+Ví dụ, bài toán gợi ý phim dựa trên mức độ ưa thích của người xem:
+ Bước 2: Xây dựng ma trận UM chuẩn hóa (normalized utility matrix)
+- Ở mỗi ô = giá trị rating trừ giá trị rating trung bình của mỗi Item;
+- Ví dụ: y00 = 5 – 2.6 = 2.40
+- Những giá trị khuyết được gán bằng 0;
+HỆ GỢI Ý DỰA TRÊN LỌC CỘNG TÁC
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+46
+
+ Item-Item Collaborative Filtering
+Ví dụ, bài toán gợi ý phim dựa trên mức độ ưa thích của người xem:
+ Bước 3: Xây dựng ma trận độ tương tự giữa các Item (Item Similarity Matrix)
+‐ Độ tương tự giữa cặp Item (u, v) được xác định bằng hàm Cosine Similarity:
+‐ Trong đó, u và v là 2 vector tương ứng với những rating của các người dùng với sản phẩm u và v.
+HỆ GỢI Ý DỰA TRÊN LỌC CỘNG TÁC
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+47
+𝒄𝒐𝒔𝒊𝒏𝒆_𝒔𝒊𝒎𝒊𝒍𝒂𝒓𝒊𝒕𝒚(𝒖, 𝒗) = 𝒖 . 𝒗 𝒖 ∗ 𝒗
+
+ Item-Item Collaborative Filtering
+Ví dụ, bài toán gợi ý phim dựa trên mức độ ưa thích của người xem:
+ Bước 4: Hoàn thiện Ma trận UM chuẩn hóa với các giá trị còn khuyết
+‐ Xét giá trị rating của cặp (u0,i2), với k=2 (K-nearest neighbors – k là số user có độ tương đồng gần
+nhất). Các bước thực hiện:
+• Bước 4.1: Xác định các Items đã được u0 đánh giá, bao gồm (i0, i1, i3, i4) (xem lại Ma trận UM,
+slide 45);
+• Bước 4.2: Mức độ tương tự của i2 với các Items này là: (0.49, 0.00, -0.55, -0.88) (xem lại Ma
+trận độ tương tự, slide 46). Với k=2, ta chọn được hai Items (i0, i1) có độ tương đồng (0.49,
+0.00);
+• Bước 4.3: Xác định các đánh giá (đã chuẩn hóa, slide 45) của u0 với i0 và i1, là 2.40 và 2.00;
+• Bước 4.4: Dự đoán Rating(u0, i2), bằng công thức:
+HỆ GỢI Ý DỰA TRÊN LỌC CỘNG TÁC
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+48
+𝑅𝑎𝑡𝑖𝑛𝑔 𝑢0, 𝑖2 = 2.40 ∗ 0.49 + 2.00 ∗ 0.00 |0.49| + |0.00| = 𝟐. 𝟒𝟎
+ Item-Item Collaborative Filtering
+Ví dụ, bài toán gợi ý phim dựa trên mức độ ưa thích của người xem:
+ Bước 4: Hoàn thiện Ma trận UM chuẩn hóa với các giá trị còn khuyết
+HỆ GỢI Ý DỰA TRÊN LỌC CỘNG TÁC
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+49
+Dự đoán Rating(u0, i2)
+𝑅𝑎𝑡𝑖𝑛𝑔 𝑢0, 𝑖2 = 2.40 ∗ 0.49 + 2.00 ∗ 0.00 |0.49| + |0.00| = 𝟐. 𝟒𝟎
+ Item-Item Collaborative Filtering
+Ví dụ, bài toán gợi ý phim dựa trên mức độ ưa thích của người xem:
+ Bước 4: Hoàn thiện Ma trận UM chuẩn hóa với các giá trị còn khuyết
+‐ Bước 4.5: Chuẩn hóa về thang 5, bằng cách cộng giá trị ở các cột uj với giá trị rating trung bình ở
+cột tương ứng (đã tính ở Bước 1);
+HỆ GỢI Ý DỰA TRÊN LỌC CỘNG TÁC
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+50
++
+ Item-Item Collaborative Filtering
+Bài tập, thực hiện đầy đủ các bước để dự đoán các rating còn trống trong bảng sau
+bằng phương pháp Item-Item Collaborative Filtering:
+HỆ GỢI Ý DỰA TRÊN LỌC CỘNG TÁC
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+51
+u0 u1 u2 u3 u4 u5
+i0 ? 2 1 ? 4 ?
+i1 5 4 ? 4 2 3
+i2 4 1 2 ? 5 ?
+i3 2 ? 4 2 1 4
+i4 1 5 5 1 ? 2

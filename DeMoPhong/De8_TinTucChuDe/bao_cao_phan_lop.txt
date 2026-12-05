@@ -1,0 +1,16 @@
+Accuracy: 0.965
+Precision (macro): 0.967
+Recall (macro): 0.965
+F1 (macro): 0.964
+
+              precision    recall  f1-score   support
+
+          AN       0.91      1.00      0.95        29
+         BDS       0.97      1.00      0.98        28
+          DL       1.00      1.00      1.00        29
+         GDu       0.97      0.97      0.97        29
+          TT       1.00      0.86      0.92        28
+
+    accuracy                           0.97       143
+   macro avg       0.97      0.96      0.96       143
+weighted avg       0.97      0.97      0.96       143

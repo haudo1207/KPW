@@ -1,0 +1,6 @@
+K chon theo Silhouette: 5 (du lieu chi co 10 danh gia nen ket qua mang tinh minh hoa)
+Cum 0: NH03
+Cum 1: NH02, NH05, NH10
+Cum 2: NH07, NH09
+Cum 3: NH01, NH04
+Cum 4: NH06, NH08

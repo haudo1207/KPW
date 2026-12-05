@@ -1,0 +1,20 @@
+NHAN XET - De16_Final_TFIDF_Cosine
+
+1. Du lieu that, khong bia: 50 van ban Cau1 lay tu bo du lieu 2000 binh luan quan an that
+   (De5_DanhGiaQuanAn_TongHop/Data/pos + neg, seed=16, khong trung mau voi De12/De20 cung
+   lay tu nguon nay). 20 cau Cau4 va 4 van ban d1..d4 (Cau2/3) cung la cau that trich tu cac
+   file nay, chi chon loc (khong sua noi dung) de co do dai va chu de da dang.
+
+2. Cau 4 (Silhouette): voi chi 20 cau rat ngan (co cau chi 1 tu sau khi lam sach, vd "nhop"),
+   TF-IDF rat thua (77 chieu / 20 van ban), nen Silhouette score thap cho moi K (0.03-0.045).
+   Day la ket qua trung thuc cua du lieu ngan/thua, khong phai loi code - doi chieu voi De11
+   (cung gap tinh huong tuong tu). K=6 duoc chon vi co silhouette cao nhat trong khoang thu.
+   Doc ky noi dung tung cum van thay cac cum co y nghia that (vd cum 4+5 deu ve nhan_vien,
+   cum 2 rieng ve phong/may_lanh).
+
+3. Cau 2/3 (TF-IDF + Cosine, tay): d1,d3 khong chung tu nao sau khi lam sach -> Cosine = 0,
+   day la ket qua dung (khong phai loi), giup minh hoa truong hop do tuong dong bang 0 that su
+   xay ra khi hai van ban khong chia se tu vung nao.
+
+4. Khong phat hien bug code nao trong qua trinh xay dung (KiemTra_TinhTay.ipynb khop 100%
+   voi so lieu trong Excel/Word).

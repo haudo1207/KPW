@@ -1,0 +1,33 @@
+RAW: đi ban_ngày hơi nóng , đi ban_đêm thì ổn hơn
+CLEAN(7): đi ban_ngày hơi nóng đi ban_đêm ổn
+
+RAW: Mình mê nhất_là nem_rán và trứng cút lộn ở đây
+CLEAN(5): mê nem_rán trứng cút lộn
+
+RAW: I love Da_Nang_City and I love LeLa Coffee
+CLEAN(8): i love da_nang_city and i love lela coffee
+
+RAW: Vô_cùng thất_vọng và bức_xúc về phong_cách phục_vụ nơi đây
+CLEAN(5): vô_cùng thất_vọng bức_xúc phong_cách phục_vụ
+
+RAW: Giờ hối_hận bữa khen cho dữ zô giờ tệ hơn
+CLEAN(5): hối_hận bữa khen zô tệ
+
+RAW: Kêu 1 phần cơm trộn và chả cá lạp_xưởng
+CLEAN(6): kêu cơm trộn chả cá lạp_xưởng
+
+RAW: Làm_phiền quán coi lại nhân_viên của mình đi ạ
+CLEAN(5): làm_phiền quán coi nhân_viên đi
+
+RAW: Hôm_qua mình quên k review vụ này
+CLEAN(5): hôm_qua quên k review vụ
+
+RAW: Đồ uống k ổn lắm
+CLEAN(5): đồ uống k ổn lắm
+
+RAW: Gọi cơm trộn maika với trà chanh
+CLEAN(5): gọi cơm trộn maika trà_chanh
+
+RAW: Có cơm gà vs cơm bò
+CLEAN(5): cơm gà vs cơm bò
+

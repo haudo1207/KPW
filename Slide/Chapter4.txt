@@ -1,0 +1,527 @@
+BÀI GIẢNG 
+KHAI PHÁ DỮ LIỆU WEB
+CHƯƠNG 4.
+TRÍCH XUẤT
+ĐẶC TRƯNG VĂN BẢN
+NGUYỄN THÀNH THỦY
+BỘ MÔN TIN HỌC QUẢN LÝ
+TRƯỜNG ĐẠI HỌC KINH TẾ, ĐẠI HỌC ĐÀ NẴNG
+THUYNT@DUE.EDU.VN
+NỘI DUNG
+❑ Tổng Quan Về Trích Xuất Đặc Trưng Văn Bản
+❑ Phương Pháp Trích Xuất Đặc Trưng Văn Bản
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+2/43
+TỔNG QUAN VỀ TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ Khái niệm
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE Source: Practical Natural Language Processing, by Sowmya Vajjala, Bodhisattwa Majumder, Anuj Gupta, and Harshit Surana
+How we see an image versus how computers see it
+Sampling a speech wave
+Speech signal represented by a numerical vector
+3/43
+TỔNG QUAN VỀ TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ Khái niệm
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Bag of Words
+Source: https://qphs.fs.quoracdn.net/main-qimg-
+27639a9e2f88baab88a2c575a1de2005
+Word Embedding
+Source: https://miro.medium.com/max/1400/1*sAJdxEsDjsPMioHyzlN3_A.png
+4/43
+TỔNG QUAN VỀ TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ Khái niệm
+▪ Trích xuất đặc trưng văn bản - Text Feature Extraction;
+▪ Là quá trình chuyển đổi dữ liệu văn bản thô thành các đặc trưng có thể sử dụng
+trong các mô hình học máy, phân tích dữ liệu, hoặc xử lý ngôn ngữ tự nhiên;
+▪ Nhằm tạo ra một biểu diễn số hóa của văn bản, giữ lại thông tin quan trọng và loại
+bỏ những thông tin không cần thiết;
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Scope of this chapter within the NLP pipeline
+Source: Practical Natural Language Processing
+by Sowmya Vajjala, Bodhisattwa Majumder, Anuj Gupta, and Harshit Surana
+5/43
+TỔNG QUAN VỀ TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ Các phương pháp
+▪ One-Hot Encoding;
+▪ Bag-of-Words (BOW);
+▪ N-grams (Bag-of-N-grams);
+▪ TF-IDF (Term Frequency-Inverse Document Frequency);
+▪ Word2Vec (Word Embedding);
+Lựa chọn phương pháp trích xuất đặc trưng phụ thuộc vào bài toán và dữ liệu đang
+giải quyết. Trong nhiều trường hợp, kết hợp nhiều phương pháp trích xuất đặc trưng
+cũng mang lại kết quả tốt hơn.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+6/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ One-Hot Encoding
+▪ Trong NLP ,One-hot Encoding được sử dụng để biểu diễn các từ dưới dạng vector;
+▪ Mỗi từ được biểu diễn bằng một vector có kích thước bằng với số lượng từ khác
+nhau trong văn bản;
+▪ Vector có giá trị 1 tại vị trí tương ứng với từ đó, và giá trị 0 ở các vị trí còn lại;
+▪ Kỹ thuật này không thể đếm được tần suất xuất hiện của một từ, dẫn đến mất
+thông tin.
+Ví dụ 4.1, đoạn văn bản
+“We are learning Natural Language Processing”
+Được biểu diễn bởi vector 6x6 như sau:
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+7/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ One-Hot Encoding
+▪ Ví dụ 4.2 xác định vector đặc trưng, bằng thuật toán One-Hot Encoding:
+d1: "Bánh_mì thịt đầy_đặn, nhân thịt thơm nhưng giá hơi_chát."
+d2: "Bún_bò ngọt_nước, bò tươi nhưng ít rau."
+d3: "Bún_bò chả_viên giòn, nước_lèo đậm_đà nhưng ít rau_thơm."
+d4: "Phở_tái nước_dùng trong, thịt_tái tươi nhưng bánh_phở hơi_mỏng.“
+d5: "Bánh_mì chả_cá giòn_tan, nhân chả_cá thơm nhưng giá hơi_nhỉnh."
+Yêu cầu: Giả sử bạn cần trích xuất đặc trưng tên món ăn từ các câu trên để xây dựng mô
+hình phân loại, gồm 3 loại: “Bánh_mì", “Bún_bò", “Phở_tái".
+- Tiền xử lý: Liệt kê tên các món ăn duy nhất từ dữ liệu (theo thứ tự danh sách trên).
+- Áp dụng One-Hot Encoding: Áp dụng One-Hot Encoding cho 5 câu trên và thể hiện kết
+quả dưới dạng bảng.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+8/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ One-Hot Encoding
+▪ Ví dụ 4.2 Trình bày các bước để xác định vector đặc trưng của bộ dữ liệu sau, bằng
+thuật toán One-Hot Encoding:
+‐ Tiền xử lý:
++ Từ các câu, trích xuất loại sản phẩm:
+d1 → "Bánh_mì"
+d2 → "Bún_bò"
+d3 → "Bún_bò"
+d4 → "Phở_tái"
+d5 → "Bánh_mì“
++ Danh sách loại sản phẩm duy nhất: “Bánh_mì", “Bún_bò", “Phở_tái"
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+9/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ One-Hot Encoding
+▪ Ví dụ 4.2 Trình bày các bước để xác định vector đặc trưng của bộ dữ liệu sau, bằng
+thuật toán One-Hot Encoding:
+‐ Kết quả One-Hot Encoding:
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+di Bánh_mì Bún_bò Phở_tái
+d1 1 0 0
+d2 0 1 0
+d3 0 1 0
+d4 0 0 1
+d5 1 0 0
+10/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ One-Hot Encoding
+▪ Ưu điểm
+‐ Dễ hiểu và thực hiện;
+‐ Không có sự mất mát thông tin;
+‐ Tính đa dạng;
+▪ Hạn chế
+‐ Không có thông tin về mối quan hệ giữa các từ;
+‐ Kích thước vector lớn;
+‐ Không phù hợp cho các tác vụ đòi hỏi hiểu nghĩa của từ;
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+11/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ One-Hot Encoding
+▪ Ví dụ 4.1
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+import pandas as pd
+# Danh sách các từ trong văn bản
+text="We are learning Natural Language Processing"
+words=text.split()
+# Tạo DataFrame từ danh sách các từ
+df = pd.DataFrame({'word': words})
+# Thực hiện one-hot encoding
+one_hot = pd.get_dummies(df['word'])
+# Ghép kết quả vào DataFrame gốc
+df = pd.concat([df, one_hot], axis=1)
+print(df)
+Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter4/Exam41.py
+12/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ One-Hot Encoding
+▪ Bài tập, xây dựng vector One-Hot Encoding cho bộ dữ liệu sau
+d1="both good and distinctive"
+d2="good but not distinctive"
+d3="distinctive but not good, or"
+d4="neither good nor distinctive"
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+13/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ Bag-of-Word (BOW)
+▪ Bag-of-Word (BOW / Túi từ), còn gọi là kỹ thuật Count Vectorizer;
+▪ Chuyển một đoạn văn bản thành một vector, dựa trên tần suất xuất hiện của từ
+trong toàn bộ văn bản;
+▪ Là một dạng mở rộng của One-Hot Encoding;
+▪ Ví dụ, xét khối văn bản sau:
+Good movie
+Not a Good movie
+Did not like
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Source: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJbUmokdfGSR9gOWjpPhBeLMEofkRQOVesXg&usqp=CAU
+14/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ Bag-of-Word (BOW)
+▪ Ví dụ, xây dựng vector BOW cho 2 câu văn bản sau :
+Câu 1: “The quick brown fox jumps over the lazy dog and”
+Câu 2: “Never jump over the lazy dog quickly”
+Từ 2 câu trên, tiến hành xây dựng từ điển chứa các từ xuất hiện trong từng câu.
+W={'and', 'brown', 'dog', 'fox', 'jump', 'lazy', 'never', 'over', 'quick', 'quickly', 'the'}
+o Trong Câu 1:
+- Từ “the” xuất hiện 2 lần, nên phần tử thứ 11 sẽ mang giá trị 2;
+- Các từ “and”. “brown” ,“dog” ,“fox” ,“jump” ,“lazy” ,“over” ,“quick” xuất hiện 1 lần;
+- Vector chỉ mang giá trị 0, khi từ đó không xuất hiện trong câu như “never” và “quickly”;
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+15/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ Bag-of-Word (BOW)
+▪ Ví dụ, xây dựng vector BOW cho 2 câu văn bản sau :
+Câu 1: “you have no dog”
+Câu 2: “no, you have dog”
+Từ 2 câu trên, tiến hành xây dựng từ điển chứa các từ xuất hiện trong từng câu.
+W={'dog', 'have', 'no', 'you'}
+o Hai câu trên có nội dung khác nhau, nhưng có cùng vector.
+→ Vector BOW có hạn chế, đó là không phân biệt thứ tự của các từ trong câu.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+16/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ Bag-of-Word (BOW)
+▪ Ví dụ 4.2a, code python thuần
+‐ Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter4/Exam42a.py
+▪ Ví dụ 4.2b, sử dụng thư viện sklearn
+‐ Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter4/Exam42b.py
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+17/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ Bag-of-Word (BOW)
+▪ Bài tập, xây dựng vector BOW cho bộ dữ liệu sau:
+d1="both good and distinctive"
+d2="good but not distinctive"
+d3="distinctive but not good, or"
+d4="neither good nor distinctive"
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+18/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ N-grams
+▪ N-grams hay còn gọi là Bag-of-N-gram, là phương pháp mở rộng của Bag-of-Words;
+▪ n trong n-grams biểu thị số lượng các từ liên tiếp trong chuỗi;
+‐ Ví dụ, với n=2, ta có mô hình bigram, với n=3, ta có mô hình trigram,…
+▪ Dữ liệu n-grams là dữ liệu đầu vào cho mô hình n-grams, được sử dụng rộng rãi
+trong nhiều ứng dụng NLP.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+ Source: https://images.deepai.org/django-summernote/2019-04-11/f98290ce-a9e9-48c6-8330-4e9a5fe55331.png
+19/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ N-grams
+▪ Ví dụ, xây dựng vector đặc trưng cho 2 câu sau với 1-grams và 2-grams
+Doc1 = "The quick brown fox jumps over the lazy dog and“
+Doc2 = "Never jump over the lazy dog quickly"
+▪ Bước 1: xây dựng N-grams
+▪ Bước 2: xây dựng tập từ vựng, có 24 từ (được sắp xếp theo thứ tự alphabel)
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Doc1=('the', 'quick', 'brown', 'fox', 'jumps', 'over', 'lazy', 'dog', 'and', 'the quick', 'quick brown', 
+'brown fox', 'fox jumps', 'jumps over', 'over the', 'the lazy', 'lazy dog', 'dog and')
+Doc2=('never', 'jump', 'over', 'the', 'lazy', 'dog', 'quickly', 'never jump', 'jump over', 'over the', 'the 
+lazy', 'lazy dog', 'dog quickly')
+(and, brown, brown fox, dog, dog and, dog quickly, fox, fox jumps, jump, jump over, jumps, jumps over, 
+lazy, lazy dog, never, never jump, over, over the, quick, quick brown, quickly, the, the lazy, the quick)
+20/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ N-grams
+▪ Ví dụ, xây dựng vector đặc trưng cho 2 câu sau với 1-grams và 2-grams
+Doc1 = "The quick brown fox jumps over the lazy dog and“
+Doc2 = "Never jump over the lazy dog quickly"
+▪ Bước 3: tạo vector đặc trưng
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Doc1: [1 1 1 1 1 0 1 1 0 0 1 1 1 1 0 0 1 1 1 1 0 2 1 1]
+Doc2: [0 0 0 1 0 1 0 0 1 1 0 0 1 1 1 1 1 1 0 0 1 1 1 0]
+21/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ N-grams
+▪ Ví dụ 4.3a, tạo n-grams sử dụng Python thuần
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+def generate_ngrams(text, n):
+# Tách các từ trong câu
+words = text.split()
+# Sử dụng hàm zip để tạo các cặp liên tiếp trong danh sách các từ
+ngrams = zip(*[words[i:] for i in range(n)])
+# Sử dụng list comprehension để tạo ra các n-grams
+return [" ".join(ngram) for ngram in ngrams]
+text = "this is a test sentence"
+print(generate_ngrams(text, 2))
+['this is', 'is a', 'a test', 'test sentence']
+Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter4/Exam43a.py
+22/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ N-grams
+▪ Ví dụ 4.3b, tạo n-grams sử dụng thư viện nltk
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter4/Exam43b.py
+import nltk
+from nltk.util import ngrams
+# Function to generate n-grams from sentences.
+def extract_ngrams(data, num):
+n_grams = ngrams(nltk.word_tokenize(data), num)
+return [ ' '.join(grams) for grams in n_grams]
+data = 'this is a test sentence'
+print("1-gram: ", extract_ngrams(data, 1))
+print("2-gram: ", extract_ngrams(data, 2))
+print("3-gram: ", extract_ngrams(data, 3))
+print("4-gram: ", extract_ngrams(data, 4))
+1-gram:  ['this', 'is', 'a', 'test', 'sentence']
+2-gram:  ['this is', 'is a', 'a test', 'test sentence']
+3-gram:  ['this is a', 'is a test', 'a test sentence']
+4-gram:  ['this is a test', 'is a test sentence']
+23/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ N-grams
+▪ Ví dụ 4.3c, tạo vector đặc trưng n-grams sử dụng thư viện sklearn
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter4/Exam43c.py
+[[1 1 1 1 1 0 1 1 0 0 1 1 1 1 0 0 1 1 1 1 0 2 1 1]
+[0 0 0 1 0 1 0 0 1 1 0 0 1 1 1 1 1 1 0 0 1 1 1 0]]
+from sklearn.feature_extraction.text import CountVectorizer 
+# Khởi tạo đối tượng CountVectorizer
+# Tham số ngram_range=(1,2) cho biết chúng ta muốn sử dụng N-grams từ 1 đến 2.
+vectorizer = CountVectorizer(ngram_range=(1,2))
+# Tạo ra một list chứa các câu cần biểu diễn
+Data = ["The quick brown fox jumps over the lazy dog and",
+"Never jump over the lazy dog quickly"]
+# Biểu diễn vector đặc trưng cho các câu
+features = vectorizer.fit_transform(Data)
+# In ra các feature vector tương ứng với các câu
+print(features.toarray())
+24/43
+from sklearn.feature_extraction.text import CountVectorizer
+from scipy.spatial.distance import euclidean
+texts=['you have no dog', 'no, you have dog', 'you have a dog']
+# bigram
+bigram = CountVectorizer(ngram_range = (2, 2))
+n1, n2, n3 = bigram.fit_transform(texts).toarray()
+# trigram
+trigram = CountVectorizer(ngram_range = (3, 3))
+n1, n2, n3 = trigram.fit_transform(texts).toarray()
+#Sử dụng Euclidean để đo khoảng cách giữa các vector
+print(euclidean(n1, n2), euclidean(n2, n3), euclidean(n1, n3))
+#--> Cặp câu (n2,n3) có độ tương đồng cao nhất
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ N-grams
+▪ Ví dụ 4.3d, tạo n-grams sử dụng thư viện sklearn đo độ tương đồng
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter4/Exam43d.py
+2.0 1.0 1.7320508075688772
+25/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ N-grams
+▪ Bài tập, xây dựng vector đặc trưng 1-grams, 2-grams cho bộ dữ liệu sau:
+d1="both good and distinctive"
+d2="good but not distinctive"
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+26/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ TF-IDF
+▪ TF-IDF: Term Frequency – Inverse Document Frequency, giúp xác định độ quan
+trọng của một từ trong văn bản;
+▪ TF: Tần suất xuất hiện của một từ trong văn bản;
+▪ IDF: Tần số nghịch đảo của 1 từ trong tập văn bản (corpus);
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+ Source: https://i0.wp.com/dataaspirant.com/wp-content/uploads/2020/08/6-TF-IDF.png?ssl=1
+Đọc thêm: 
+- https://medium.com/nlplanet/two-minutes-nlp-learn-tf-idf-with-easy-examples-7c15957b4cb3
+- https://towardsdatascience.com/natural-language-processing-feature-engineering-using-tf-idf-e8b9d00e7e76
+27/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ TF-IDF
+Trong đó:
+- D: là tập corpus, D={d1,d2,d3,…,dn};
+- di: là một câu văn bản trong tập D;
+- wk: là một từ, trong bộ từ vựng W trong tập D, W={w1, w2, w3, …wm}
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+TF(wk, di) = Tổng số lần xuất hiện của từ wk trong văn bản di Tổng số từ trong văn bản di
+IDF(wk, D) = log Tổng số câu văn bản trong tập D Tổng số câu văn bản trong tập D có chứa từ wk
+TF−IDF(wk, di, D) = TF(wk, di) x IDF(wk,D)
+28/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ TF-IDF
+▪ Ví dụ, xác định TF-IDF của các từ trong bộ dữ liệu sau:
+d1 = "the quick brown fox jumps over the lazy dog and"
+d2 = "never jump over the lazy dog quickly“
+D={d1,d2}
+Bước 1, Xây dựng tập từ vựng có trong corpus:
+W={and, brown, dog, fox, jump, jumps, lazy, never, over, quick, quickly, the}
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+29/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ TF-IDF
+▪ Ví dụ, xác định TF-IDF của các từ trong bộ dữ liệu sau:
+Bước 2, Tính TF:
+‐ Tính TF(wk,d1):
+• Bước 2.1: Xác định số lần xuất hiện của các từ wk trong câu d1;
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+d1 "the quick brown fox jumps over the lazy dog and"
+wk and brown dog fox jump jumps lazy never over quick quickly the
+Số lần xuất hiện 1 1 1 1 0 1 1 0 1 1 0 2
+30/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ TF-IDF
+▪ Ví dụ, xác định TF-IDF của các từ trong bộ dữ liệu sau:
+Bước 2, Tính TF:
+‐ Tính TF(wk,d1):
+• Bước 2.1: Xác định số lần xuất hiện của các từ wk trong câu d1;
+• Bước 2.2: Xác định tổng số từ trong câu d1
+Câu d1="the quick brown fox jumps over the lazy dog and“
+→ có 10 từ.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+31/43
+❑ TF-IDF
+▪ Ví dụ, xác định TF-IDF của các từ trong bộ dữ liệu sau:
+Bước 2, Tính TF:
+‐ Tính TF(wk,d1):
+• Bước 2.1: Xác định số lần xuất hiện của các từ wk trong câu d1;
+• Bước 2.2: Xác định Tổng số từ trong câu d1;
+• Bước 2.3: tính TF(wk, di)
+TF(“and” ,d1) = 1/10 = 0.1
+TF(“brown” ,d1) = 1/10 = 0.1
+TF(“dog” ,d1) = 1/10 = 0.1
+TF(“fox” ,d1) = 1/10 = 0.1
+TF(“jump”, d1) = 0/10 = 0
+…
+TF(“the”, d1) = 2/10 = 0.2
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+TF(wk, di) = Tổng số lần xuất hiện của từ wk trong văn bản di Tổng số từ trong văn bản di
+32/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ TF-IDF
+▪ Ví dụ, xác định TF-IDF của các từ trong bộ dữ liệu sau:
+Bước 2, Tính TF:
+‐ Tính TF(wk,d1):
+• Bước 2.1: Xác định số lần xuất hiện của các từ wk trong câu d1;
+• Bước 2.2: Xác định Tổng số từ trong câu d1;
+• Bước 2.3: tính TF(wk, di)
+• Bước 2.4: lặp lại Bước 2.1 cho đến khi hết tập D;
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+d1 "the quick brown fox jumps over the lazy dog and"
+wk and brown dog fox jump jumps lazy never over quick quickly the
+Số lần xuất hiện 1 1 1 1 0 1 1 0 1 1 0 2
+TF(wk,d1) 0.1 0.1 0.1 0.1 0 0.1 0.1 0 0.1 0.1 0 0.2
+33/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ TF-IDF
+▪ Ví dụ, xác định TF-IDF của các từ trong bộ dữ liệu sau:
+Bước 2, Tính TF:
+d1 = "the quick brown fox jumps over the lazy dog and"
+d2 = "never jump over the lazy dog quickly"
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+d1 "the quick brown fox jumps over the lazy dog and"
+wk and brown dog fox jump jumps Lazy never over quick quickly the
+Số lần xuất hiện 1 1 1 1 0 1 1 0 1 1 0 2
+TF(wk,d1) 0.1 0.1 0.1 0.1 0 0.1 0.1 0 0.1 0.1 0 0.2
+d2 "never jump over the lazy dog quickly"
+wk and brown dog fox jump jumps azy never over quick quickly the
+Số lần xuất hiện 0 0 1 0 1 0 1 1 1 0 1 1
+TF(wk,d2) 0 0 0.143 0 0.143 0 0.143 0.143 0.143 0 0.143 0.143
+34/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ TF-IDF
+▪ Ví dụ, xác định TF-IDF của các từ trong bộ dữ liệu sau:
+Bước 3, Tính IDF:
+Bước 3.1: Tính số câu văn bản trong tập D: là 2 câu
+Bước 3.2: Tính số câu văn bản trong tập D có chứa từ wk
+d1 = "the quick brown fox jumps over the lazy dog and"
+d2 = "never jump over the lazy dog quickly"
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+wk and brown dog fox jump jumps lazy never over quick quickly the
+d1 1 1 1 1 0 1 1 0 1 1 0 2
+d2 0 0 1 0 1 0 1 1 1 0 1 1
+Số câu xuất hiện wk 1 1 2 1 1 1 2 1 2 1 1 2
+35/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ TF-IDF
+▪ Ví dụ, xác định TF-IDF của các từ trong bộ dữ liệu sau:
+Bước 3, Tính IDF:
+Bước 3.1: Tính số câu văn bản trong tập D: là 2 câu
+Bước 3.2: Tính số câu văn bản trong tập D có chứa từ wk
+Bước 3.3: Tính IDF(wk,D) cho tất cả các từ wk trong tập từ vựng W
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+wk and brown dog fox jump jumps lazy never over quick quickly the
+d1 1 1 1 1 0 1 1 0 1 1 0 2
+d2 0 0 1 0 1 0 1 1 1 0 1 1
+Số câu xuất hiện wk 1 1 2 1 1 1 2 1 2 1 1 2
+IDF(wk,D) 0.301 0.301 0 0.301 0.301 0.301 0 0.301 0 0.301 0.301 0
+IDF(wk, D) = log Tổng số câu văn bản trong tập D Tổng số câu văn bản trong tập D có chứa từ wk
+36/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ TF-IDF
+▪ Ví dụ, xác định TF-IDF của các từ trong bộ dữ liệu sau:
+Bước 4, Tính TF-IDF:
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+TF−IDF(wk, di, D) = TF(wk, di) x IDF(wk,D)
+d1 "the quick brown fox jumps over the lazy dog and"
+wk and brown dog fox jump jumps lazy never over quick quickly the
+TF(wk,d1) 0.1 0.1 0.1 0.1 0 0.1 0.1 0 0.1 0.1 0 0.2
+IDF(wk,D) 0.301 0.301 0 0.301 0.301 0.301 0 0.301 0 0.301 0.301 0
+TF-IDF(wk,d2,D) 0.03 0.03 0 0.03 0 0.03 0 0 0 0.03 0 0
+d2 "never jump over the lazy dog quickly"
+wk and brown dog fox jump jumps lazy never over quick quickly the
+TF(wk,d2) 0 0 0.143 0 0.143 0 0.143 0.143 0.143 0 0.143 0.143
+IDF(wk,D) 0.301 0.301 0 0.301 0.301 0.301 0 0.301 0 0.301 0.301 0
+TF-IDF(wk,d2,D) 0 0 0 0 0.043 0 0 0.043 0 0 0.043 0
+37/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ TF-IDF
+▪ Ví dụ, xác định TF-IDF của các từ trong bộ dữ liệu sau:
+Bước 4, Tính TF-IDF:
+Vector TF-IDF của các câu trong corpus
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+wk and brown dog fox jump jumps lazy never over quick quickly the
+d1 0.03 0.03 0 0.03 0 0.03 0 0 0 0.03 0 0
+d2 0 0 0 0 0.043 0 0 0.043 0 0 0.043 0
+38/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ TF-IDF
+▪ Ví dụ 4.4a, xây dựng vector TF-IDF bằng Python thuần
+‐ Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter4/Exam44a.py
+▪ Ví dụ 4.4b, xây dựng vector TF-IDF bằng thư viện nltk
+‐ Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter4/Exam44b.py
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+39/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ TF-IDF
+▪ Bài tập, thực hiện các bước để xây dựng vector TF-IDF cho tập corpus sau:
+d1="both good and distinctive"
+d2="good but not distinctive"
+d3="distinctive but not good, or"
+d4="neither good nor distinctive"
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+40/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ Word2Vec
+▪ Word2Vec còn gọi là Word Embedding, là một mô hình vector hóa văn bản. là
+phương pháp được Google công bố vào năm 2013;
+▪ Ý tưởng cơ bản của word2vec:
+‐ Hai từ xuất hiện trong những văn cảnh giống nhau, thường có ý nghĩa gần với
+nhau;
+‐ Ta có thể đoán được một từ nếu biết các từ xung quanh nó trong câu;
+• Ví dụ, với câu “Hà Nội là … của Việt Nam” thì từ trong dấu … khả năng cao là
+“thủ đô”.
+✓Từ “thủ đô” được gọi là target word hay từ đích;
+✓ Những từ xung quanh nó được gọi là context words hay từ ngữ cảnh;
+✓ Với mỗi từ đích và từ ngữ cảnh trong cùng một câu, có vị trí cách từ đích một khoảng không
+quá C/2, với C là một số tự nhiên dương.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Source: 
+- https://machinelearningcoban.com/tabml_book/ch_embedding/word2vec.html
+- https://d2l.aivivn.com/chapter_natural-language-processing-pretraining/word2vec_vn.html
+41/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ Word2Vec
+▪ Xét ví dụ với câu: “The quick brown fox jump over the lazy dog”, với C=4
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Source: https://machinelearningcoban.com/tabml_book/ch_embedding/word2vec.html
+42/43
+PHƯƠNG PHÁP TRÍCH XUẤT ĐẶC TRƯNG VĂN BẢN
+❑ Word2Vec
+▪ Có hai kỹ thuật xây dựng mô hình Word2vec:
+‐ Skip-gram: Dựa vào từ đích để dự đoán các từ ngữ cảnh;
+‐ Continuous Bag of Words (CBOW): Dựa vào những từ ngữ cảnh để dự đoán từ
+đích;
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Source: https://vinbigdata.com/kham-pha/word-embedding-so-sanh-cac-cach-tiep-can-truyen-thong-va-hien-dai.html
+Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter4/Exam45.py
+43/43

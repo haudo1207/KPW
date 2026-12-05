@@ -1,0 +1,31 @@
+De 15 - Nhan xet / data-quality notes
+======================================
+
+1. Nguon du lieu (Data/Cau1/Cau1_RawData, 50 file) lay tu corpus review quan an
+   (De2_DacTrungVanBan/Data, 172 file, seed=15). Mot vai file trong corpus nay co loi
+   encoding: khoang trang chen giua cac ky tu cua mot so tu co dau phuc tap (vd "Uô ́ ng"
+   thay vi "Uống"). Da ap dung ham fix_combining_marks() (xoa khoang trang truoc dau to
+   hop Unicode U+0300-U+036F + chuan hoa NFC) trong LoiGiai_De15_Cau1.ipynb, nhung day la
+   loi da duoc ghi nhan tu truoc (De11 cung gap tren cung corpus) va KHONG sua het 100%
+   cac truong hop - mot so cau van con bi tach tu sai mot chut sau buoc tien xu ly. Day la
+   han che du lieu thuc te, khong phai loi code.
+
+2. Cau 4 dung Elbow Method thay vi Silhouette theo yeu cau de. Duong cong inertia (xem
+   bieu_do_elbow.png) GIAM GAN NHU TUYEN TINH, khong co diem khuyu ro rang - dung voi du
+   lieu van ban ngan, it tu, nhieu tu hiem gap (24 cau rat ngan). Da dung phuong phap hinh
+   hoc (noi diem dau-cuoi thanh duong thang, chon K co khoang cach vuong goc lon nhat) de
+   chon K=7 mot cach khach quan, nhung can luu y voi nguoi hoc: khi duong cong khong co
+   khuyu ro, viec chon K chi mang tinh tuong doi - nen neu trong bai thi that, hay trinh
+   bay ro nhan xet nay thay vi co ep mot diem khuyu khong thuc su ro rang.
+
+3. Cau 2/3 (BOW + Euclidean) dung 4 cau that, ngan, trich tu cac file sach (da loc bo cac
+   file bi loi encoding) trong Data/Cau1/Cau1_RawData: vocab 19 tu, khong co tu lap trong
+   tung van ban. Da doi chieu dung voi KiemTra_TinhTay.ipynb va cong thuc Excel that
+   (khong hardcode so) truoc khi dua vao LoiGiai_De15_Cau2_Cau3.docx.
+
+Ket qua chinh:
+- BOW vocab size: 19
+- Euclidean(d1,d2) = 3.0000
+- Euclidean(d1,d3) = 2.2361  (gan nhau nhat - cung chua "khong_gian"/"khong")
+- Euclidean(d2,d3) = 2.8284
+- Elbow Method chon K = 7 (duong cong khong co khuyu ro ret, xem muc 2 o tren)

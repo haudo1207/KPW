@@ -1,0 +1,24 @@
+Đề 12 — One-Hot Encoding & Euclidean Distance
+================================================
+
+Nguồn dữ liệu: trích thật từ corpus 2000 review quán ăn (De5_DanhGiaQuanAn_TongHop/Data/pos,neg).
+
+Lỗi dữ liệu thật đã phát hiện và sửa (Câu 1):
+- 1/50 file raw (trong Cau1_RawData) bị lỗi chèn khoảng trắng giữa ký tự gốc và dấu thanh tổ hợp
+  Unicode (U+0300-U+036F) — cùng kiểu lỗi đã gặp ở De2/De5. Đã sửa bằng cách xóa khoảng trắng
+  trước dấu tổ hợp rồi chuẩn hóa NFC, TRƯỚC khi lowercase/tokenize. Nếu bỏ qua bước này, bảng tần
+  suất sẽ xuất hiện các "từ" rác là ký tự dấu đơn lẻ (đã kiểm chứng bằng cách chạy thử không có fix).
+
+Câu 4 — ghi chú về lựa chọn K:
+- Dữ liệu Cau4_CleanData.txt được chọn lọc thủ công thành 3 nhóm chủ đề thật rõ ràng (giá cả /
+  không gian / nhân viên) từ corpus gốc, để bài toán Silhouette+KMeans có cấu trúc rõ ràng hơn so
+  với lấy mẫu ngẫu nhiên hoàn toàn (ban đầu thử ngẫu nhiên, Silhouette chỉ đạt ~0.03 — quá thấp để
+  minh họa, đã đổi cách chọn mẫu).
+- Silhouette Score chọn K=4 (không phải đúng 3 như kỳ vọng): nhóm "nhân viên/phục vụ" bị tách
+  thành 2 cụm con (Cụm 1 và Cụm 3) do khác biệt nhỏ về từ vựng ("chủ quán" vs "nhân_viên"). Đây là
+  kết quả thật từ thuật toán, không chỉnh sửa — minh họa đúng thực tế là Silhouette không luôn chọn
+  đúng số nhóm "trực giác".
+
+Quy ước nộp bài mô phỏng đúng đề thi thật năm trước (xem DeBai_De12.pdf, mục "Yêu cầu chung"),
+đặc biệt lưu ý lỗi thật đã thấy trong bài giải mẫu năm ngoái (STT 22): hardcode đường dẫn tuyệt đối
+thay vì tương đối — vi phạm đúng yêu cầu được nhấn mạnh trong đề.

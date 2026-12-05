@@ -1,0 +1,17 @@
+Confusion matrix (labels=[ham,spam]):
+[[1487    3]
+ [  19  197]]
+
+Accuracy: 0.9871
+Precision(spam): 0.9850
+Recall(spam): 0.9120
+F1(spam): 0.9471
+
+              precision    recall  f1-score   support
+
+         ham       0.99      1.00      0.99      1490
+        spam       0.98      0.91      0.95       216
+
+    accuracy                           0.99      1706
+   macro avg       0.99      0.96      0.97      1706
+weighted avg       0.99      0.99      0.99      1706

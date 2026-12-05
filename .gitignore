@@ -1,0 +1,17 @@
+4.zip
+4_DoHuuHau.zip
+Baitap.zip
+DeMoPhong.zip
+Web_Mining_Class.zip
+MySEBForStudent.Setup(ForWindows_v2.2.5.2).msi
+.claude/
+.vscode/
+node_modules/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.DS_Store
+Thumbs.db
+*.tmp
+~$*
+

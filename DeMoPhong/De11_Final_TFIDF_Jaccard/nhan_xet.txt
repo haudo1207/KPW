@@ -1,0 +1,12 @@
+Ghi chu ve du lieu Cau 4 (phan cum):
+
+- Du lieu Cau4_CleanData.txt gom 21 cau that, trich tu corpus review quan an (De2),
+  duoc chon theo 3 chu de goi y (A: phuc vu/nhan vien, B: gia/tien, C: khong gian/vi tri)
+  de dinh huong noi dung, nhung KHONG duoc gan nhan cung (day la du lieu that, khong gia lap).
+- Vi cau qua ngan (6-10 tu/cau) va dung tu khau ngu/viet tat (k, ko, bve...), vector TF-IDF rat
+  thua (21 van ban x ~95 chieu) nen Silhouette Score o moi K deu thap (0.02-0.03), khac voi du
+  lieu 475 tin tuc o De1/De10 (vocab lon hon, chu de tach biet ro hon nen Silhouette cao hon han).
+  Day la mot gioi han thuc te cua du lieu that, khong phai loi code -- da chay dung quy trinh
+  Silhouette -> KMeans -> top-tu -> truc quan hoa, ket qua chi la cum khong thuc su ro net.
+- Neu muon luyen voi du lieu de cho ra cum sach hon, nen dung lai Cau4_CleanData.txt cua De10
+  (tu corpus tin tuc 475 bai, co nhan chu de that AN/BDS/DL/GDu/TT) de doi chieu.

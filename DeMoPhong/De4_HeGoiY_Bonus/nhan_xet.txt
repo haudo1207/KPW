@@ -1,0 +1,14 @@
+So sanh du doan User-Based vs Item-Based cho cac o trong:
+User1 - Item3: User-Based=4.5 | Item-Based=3.1
+User1 - Item5: User-Based=2.05 | Item-Based=2.08
+User2 - Item2: User-Based=3.51 | Item-Based=3.02
+User2 - Item6: User-Based=2.21 | Item-Based=4.06
+User3 - Item1: User-Based=4.84 | Item-Based=2.22
+User3 - Item2: User-Based=5.93 | Item-Based=1.47
+User3 - Item4: User-Based=2.88 | Item-Based=2.09
+User4 - Item3: User-Based=1.25 | Item-Based=1.64
+User4 - Item6: User-Based=3.56 | Item-Based=5.21
+User5 - Item2: User-Based=3.07 | Item-Based=2.65
+User5 - Item4: User-Based=5.5 | Item-Based=2.78
+User6 - Item1: User-Based=1.42 | Item-Based=2.51
+User6 - Item5: User-Based=3.28 | Item-Based=4.46

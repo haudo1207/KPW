@@ -1,0 +1,25 @@
+Đề 19 — One-Hot + Jaccard — ghi chú thực tế khi dựng lời giải
+
+1. Câu 2/3 (tính tay): d1..d4 là 4 câu thật trích từ review quán ăn (nguồn De2_DacTrungVanBan/Data,
+   seed=19). Vocab chung 13 từ. Jaccard(d1,d2) = Jaccard(d1,d3) = Jaccard(d2,d3) = 1/5 = 0.2000 —
+   một sự trùng hợp thú vị: cả 3 cặp chỉ chung đúng 1 từ ("quán") trên 5 từ hợp mỗi cặp, tạo ra kết
+   quả tie hoàn toàn giữa 3 cặp dù nội dung câu khác nhau. Đã đối chiếu số liệu bằng
+   KiemTra_TinhTay.ipynb trước khi dựng Excel/Word, công thức Jaccard trong Excel dùng SUMPRODUCT
+   trên chính vector One-Hot (không hardcode số).
+
+2. Câu 4 (clustering): dữ liệu 20 câu ngắn thật lấy từ cùng corpus, không được chọn để ép thành
+   nhóm chủ đề rõ ràng (theo đúng tinh thần "không bịa cấu trúc"). Silhouette chọn K=5 nhưng điểm
+   số rất thấp (0.011–0.031 cho K=2..6) — đặc trưng của việc phân cụm trên văn bản rất ngắn (3-9 từ
+   sau tiền xử lý), tạo ma trận TF-IDF cực thưa. Một cụm (Cụm 3) chiếm 11/20 câu — là cụm "chung
+   chung" (catch-all) do thiếu overlap từ vựng rõ rệt giữa các câu, các cụm còn lại rất nhỏ (2-3
+   câu) nhưng mạch lạc theo chủ đề khi đọc (ví dụ Cụm 1: nhắc đến "quán"; Cụm 0: "bánh_tráng"/"ko
+   ngon"). Đây là hạn chế thực tế của dữ liệu ngắn, không phải lỗi code — ghi nhận trung thực thay
+   vì chọn lại dữ liệu để "ép" ra kết quả đẹp hơn.
+
+3. Câu 1: 50/50 file raw dùng được, không gặp file lỗi dấu tổ hợp Unicode trong lần lấy mẫu này.
+   Top từ phổ biến có "k"/"ko" (viết tắt của "không") xuất hiện rất nhiều — các viết tắt này không
+   nằm trong vietnamese-stopwords.txt chuẩn nên không bị lọc, phản ánh đúng văn phong review mạng xã
+   hội thật (không chỉnh sửa để "làm sạch" quá mức).
+
+4. Đã tránh lặp lại lỗi của bài giải mẫu năm ngoái: dùng đường dẫn tương đối xuyên suốt, có bước
+   chuyển emoji/emoticon → text trong tiền xử lý Câu 1.

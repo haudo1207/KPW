@@ -1,0 +1,8 @@
+Doi chieu nhan cum voi chu de that (crosstab):
+cum      0   1   2   3   4
+chu_de                    
+AN       0   0  93   1   1
+BDS     94   0   0   0   1
+DL       0   0   5   0  90
+GDu      0  93   1   0   1
+TT       0   1  21  73   0

@@ -1,0 +1,8 @@
+[[29  0]
+ [ 1  0]]
+Accuracy: 0.967
+Precision: 0.934
+Recall: 0.967
+F1: 0.950
+
+Luu y: nhan mat can bang manh (da so la tich_cuc) vi du lieu Agoda nghieng ve danh gia tot, nen Accuracy cao khong dong nghia mo hinh phan biet tot nhan thieu so.

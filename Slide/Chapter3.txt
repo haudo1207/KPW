@@ -1,0 +1,596 @@
+BÀI 
+GIẢNG 
+KHAI 
+PHÁ DỮ LIỆU WEB
+CHƯƠNG3.
+TIỀN XỬ LÝ VÀ
+PHÁM PHÁ DỮ LIỆU VĂN BẢN
+NGUYỄN THÀNH THỦY
+BỘ MÔN TIN HỌC QUẢN LÝ
+TRƯỜNG ĐẠI HỌC KINH TẾ, ĐẠI HỌC ĐÀ NẴNG
+THUYNT@DUE.EDU.VN
+NỘI DUNG
+ Tổng quan về xử lý ngôn ngữ tự nhiên
+ Tiền xử lý dữ liệu văn bản
+ Khám phá dữ liệu văn bản
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+2/38
+ Ngôn ngữ tự nhiên (Natural Language): 
+ Công cụ để giao tiếp giữa con người với con người, giữa con người với 
+máy tính;
+ Định dạng: tiếng nói, văn bản, hình ảnh, video;
+ Thể loại: các ngôn ngữ giao tiếp, ngôn ngữ lập trình;
+3.1 TỔNG QUAN VỀ XỬ LÝ NGÔN NGỮ TỰ NHIÊN - NLP
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+3/38
+ Xử lý ngôn ngữ tự nhiên – NLP
+ Là khái niệm để chỉ các kĩ thuật, phương pháp thao tác trên ngôn ngữ
+tự nhiên bằng máy tính (ví dụ: tiếng Việt, tiếng Anh, tiếng Nhật,…);
+ NLP là một nhánh nghiên cứu của trí tuệ nhân tạo, trong đó tập trung
+vào việc cho phép máy tính hiểu và xử lý được ngôn ngữ của con
+người.
+3.1 TỔNG QUAN VỀ XỬ LÝ NGÔN NGỮ TỰ NHIÊN - NLP
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+4/38
+ Các vấn đề chính trong xử lý ngôn ngữ tự nhiên
+3.1 TỔNG QUAN VỀ XỬ LÝ NGÔN NGỮ TỰ NHIÊN - NLP
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+DATA + LINGUISTICS + MACHINE LEARNING
+NATURAL LANGUAGE GENERATION
+NATURAL LANGUAGE UNDERSTANDING
+INFORMATION EXTRACTION
+END-TO-END
+APPLICATION
+5/38
+ Các vấn đề chính trong xử lý ngôn ngữ tự nhiên
+ Natural Language Generation (NLG): Hệ thống sinh văn bản tự động
+‐ Là quá trình tạo ra các cụm từ và câu có nghĩa dưới dạng ngôn ngữ giao tiếp của
+con người;
+‐ Ứng dụng: dịch máy, chuyển giọng nói thành văn bản, chatbot, tự động sửa văn
+bản hoặc tự động hoàn thành văn bản;
+3.1 TỔNG QUAN VỀ XỬ LÝ NGÔN NGỮ TỰ NHIÊN - NLP
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Đọc thêm:
+- https://vinbigdata.com/tong-quan-ve-he-thong-sinh-van-ban-tu-dong-natural-language-generation-nlg/
+- https://viblo.asia/p/cach-tao-ra-ngon-ngu-con-nguoi-tu-hu-vo-natural-language-generation-voi-language-model-GrLZD00JZk0
+- https://viblo.asia/p/cac-giai-thuat-tim-kiem-thuong-duoc-su-dung-trong-natural-language-generation-3P0lP3doZox
+Chat Generative Pre-training Transformer
+6/38
+ Các vấn đề chính trong xử lý ngôn ngữ tự nhiên
+ Natural Language Understanding (NLU): Hiểu ngôn ngữ tự nhiên
+‐ Giúp máy tính có khả năng "hiểu" được ý nghĩa của câu hoặc đoạn văn bản, có thể
+trả lời các câu hỏi hoặc thực hiện các tác vụ tương tự như con người;
+‐ NLU được sử dụng trong nhiều ứng dụng AI: nhận dạng giọng nói, dịch thuật tự
+động, phân tích ý kiến và ChatBot.
+3.1 TỔNG QUAN VỀ XỬ LÝ NGÔN NGỮ TỰ NHIÊN - NLP
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Source:
+- https://devopedia.org/images/article/259/5744.1582003376.png
+- https://research.aimultiple.com/wp-content/uploads/2020/05/nlu2.png
+7/38
+ Các vấn đề chính trong xử lý ngôn ngữ tự nhiên
+ Information Extraction (IE): Trích xuất thông tin
+‐ IE là quá trình tự động trích xuất các thông tin có cấu trúc, từ văn bản không có
+cấu trúc hoặc bán cấu trúc.
+• Ví dụ: trích xuất tên người, địa chỉ email, số điện thoại, địa chỉ và các thông tin khác từ các văn
+bản như email, trang web, tài liệu hợp đồng,...
+‐ IE được sử dụng rộng rãi trong các ứng dụng tự động hóa trích xuất thông tin, từ:
+hồ sơ bệnh án, theo dõi ý kiến ​​của khách hàng trên mạng xã hội, phân tích tin tức
+để theo dõi các sự kiện quan trọng,…
+3.1 TỔNG QUAN VỀ XỬ LÝ NGÔN NGỮ TỰ NHIÊN - NLP
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Source: Nguyễn Kiêm Hiếu, https://is.hust.edu.vn/~hieunk/courses/IT4875
+8/38
+3.1 TỔNG QUAN VỀ XỬ LÝ NGÔN NGỮ TỰ NHIÊN - NLP
+ Các bài toán cơ bản trong NLP
+ Mô hình hóa ngôn ngữ (Language modelling)
+‐ Mô hình dự đoán từ tiếp theo xuất hiện theo trình tự, dựa trên lịch sử của các từ đã xuất hiện
+trước đó. Một số ứng dụng như: nhận dạng giọng nói, nhận dạng ký tự quang học, nhận dạng chữ
+viết tay, dịch máy và sửa lỗi chính tả.
+ Phân loại văn bản (Text classification)
+‐ Gán tài liệu văn bản cho một danh mục cho trước dựa trên nội dung. Phân loại văn bản là ứng
+dụng phổ biến nhất của NLP. Một số ứng dụng như: phát hiện thư rác, phân tích cảm xúc,...
+ Trích xuất thông tin (Information extraction)
+‐ Tự động trích xuất thông tin từ các tài liệu văn bản. Ví dụ về lịch sự kiện từ email hoặc tên của
+những người được đề cập trong một bài đăng trên mạng xã hội,...
+ Truy xuất thông tin (Information retrieval)
+‐ Google là một loại hệ thống Truy xuất Thông tin (IR) điển hình. IR làm nhiệm vụ tìm kiếm các tài
+liệu có liên quan từ một bộ dữ liệu lớn các tài liệu liên quan đến truy vấn do người dùng thực hiện.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+9/38
+3.1 TỔNG QUAN VỀ XỬ LÝ NGÔN NGỮ TỰ NHIÊN - NLP
+ Các bài toán cơ bản trong NLP
+ Tác tử phần mềm hội thoại (Conversational agent)
+‐ Xây dựng các hệ thống đối thoại mô phỏng các tương tác của con người (Chatbot). Ví dụ: Alexa,
+Siri, Google Home, Cortana, trợ lý ảo ViVi,...
+ Tóm tắt văn bản (Text summarization)
+‐ Tự động tóm tắt là quá trình rút ngắn một tập hợp dữ liệu để tạo một tập hợp con đại diện cho
+thông tin quan trọng nhất hoặc có liên quan trong nội dung gốc.
+ Hỏi đáp (Question answering)
+‐ Hỏi đáp là bài toán xây dựng các hệ thống có thể tự động trả lời cho các câu hỏi do con người đặt
+ra bằng ngôn ngữ tự nhiên. Ví dụ: ChatGPT
+ Dịch máy (Machine translation)
+‐ Là một nhánh con của ngôn ngữ học tính toán liên quan đến việc chuyển đổi một đoạn văn bản từ
+ngôn ngữ này sang ngôn ngữ khác. Một ứng dụng phổ biến của loại này là Google Dịch.
+ Mô hình hóa chủ đề (Topic modelling)
+‐ Là một kỹ thuật Học máy giúp khám phá cấu trúc chủ đề của một bộ tài liệu lớn, được sử dụng trên
+nhiều lĩnh vực khác nhau – như Văn học, và Tin sinh học.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+10/38
+ Các bài toán cơ bản trong NLP
+3.1 TỔNG QUAN VỀ XỬ LÝ NGÔN NGỮ TỰ NHIÊN - NLP
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE Source: Đề tài NCKH Sinh viên 2019, Sentiment Research Team.
+11/38
+ Các bài toán cơ bản trong NLP
+3.1 TỔNG QUAN VỀ XỬ LÝ NGÔN NGỮ TỰ NHIÊN - NLP
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE Source: Đề tài NCKH Sinh viên 2019, Sentiment Research Team.
+Bài báo khoa học:
+“Vietnamese Sentiment Analysisfor Hotel Review based on Overfitting Trainingand Ensemble Learning”, Thuy Nguyen-Thanh, Giang T.C. Tran
+Link: https://www.researchgate.net/publication/338158566_Vietnamese_Sentiment_Analysis_for_Hotel_Review_based_on_Overfitting_Training_and_Ensemble_Learning
+12/38
+3.2 TIỀN XỬ LÝ DỮ LIỆU VĂN BẢN
+ Quy trình chuẩn bị dữ liệu để xây dựng mô hình huấn luyện học máy
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+ Source: https://miro.medium.com/max/1400/1*CbzCcP3XFtYVJmWowZLugQ.png
+Đọc thêm:
+- https://blog.vietnamlab.vn/ban-ve-cong-doan-tien-xu-ly-trong-xu-ly-ngon-ngu-tu-nhien/
+13/38
+3.2 TIỀN XỬ LÝ DỮ LIỆU VĂN BẢN
+ Quy trình chuẩn bị dữ liệu để xây dựng mô hình huấn luyện học máy
+ Chuyển văn bản thành chữ thường;
+ Loại bỏ URL;
+ Xóa dấu câu;
+ Xóa chữ số;
+ Tách câu;
+ Chuyển biểu tượng cảm xúc thành văn bản (Emojis and Emoticons);
+ Xóa các từ không có nghĩa (Stop Words);
+ Chuẩn hóa văn bản (Standardizing Text);
+ Sửa lỗi chính tả (Correcting Spelling);
+ Tách từ (Tokenizing);
+ Chuẩn hóa từ (Stemming and Lemmatization);
+ Khám phá dữ liệu văn bản (Exploring Text Data);
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+14/38
+3.2 TIỀN XỬ LÝ DỮ LIỆU VĂN BẢN
+ Chuyển văn bản thành chữ thường: 
+Ví dụ 3.1: Sử dụng hàm lower()
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter3/Exam31.py
+this is introduction to nlp. it 
+is likely to be useful, to 
+people, machine learning is 
+the new electrcity. there 
+would be less hype around 
+ai and more action going 
+forward, python is the best 
+tool! r is good langauage, i 
+like this book, i want more 
+books like this.
+text="This is introduction to NLP. It is likely to be 
+useful, to people, Machine learning is the new 
+electrcity. There would be less hype around AI and more 
+action going forward, python is the best tool! R is 
+good langauage, I like this book, I want more books 
+like this."
+text_pre=text.lower()
+print(text_pre)
+15/38
+3.2 TIỀN XỬ LÝ DỮ LIỆU VĂN BẢN
+ Xóa dấu câu:
+Ví dụ 3.2a: Sử dụng thư viện re
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter3/Exam32a.py
+This is introduction to NLP It
+is likely to be useful to
+people Machine learning is
+the new electrcity There
+would be less hype around
+AI and more action going
+forwardpython is the best
+tool R is good langauage I
+like this book I want more
+books like this
+text="This is introduction to NLP. It is likely to be 
+useful, to people, Machine learning is the new 
+electrcity. There would be less hype around AI and more 
+action going forward, python is the best tool! R is 
+good langauage, I like this book, I want more books 
+like this."
+#Cach 1: Su dung thu vien re
+text_pre=re.sub(r'[^\w\s]','',text)
+print(text_pre)
+16/38
+3.2 TIỀN XỬ LÝ DỮ LIỆU VĂN BẢN
+ Xóa dấu câu:
+Ví dụ 3.2b: Sử dụng thư viện string
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter3/Exam32b.py
+This is introduction to NLP It
+is likely to be useful to
+people Machine learning is
+the new electrcity There
+would be less hype around
+AI and more action going
+forwardpython is the best
+tool R is good langauage I
+like this book I want more
+books like this
+text="This is introduction to NLP. It is likely to be 
+useful, to people, Machine learning is the new 
+electrcity. There would be less hype around AI and 
+more action going forward, python is the best tool! R 
+is good langauage, I like this book, I want more books 
+like this."
+#Cach 2: Su dung thu vien string
+for c in string.punctuation:
+text= text.replace(c,'')
+text_pre=text 
+print(text_pre)
+17/38
+3.2 TIỀN XỬ LÝ DỮ LIỆU VĂN BẢN
+ Xóa chữ số:
+Ví dụ 3.2c: Sử dụng thư viện re
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter3/Exam32c.py
+Tại Đại hội Thể thao Đông
+Nam Á , Đội tuyển nữ Việt
+Nam và Đội tuyển U- Việt
+Nam đã bảo vệ thành công
+tấm huy chương vàng tại
+SEA Games sau chiến
+thắng lần lượt trước Đội
+tuyển nữ Thái Lan ( - ) và
+Đội tuyển U- Thái Lan ( - ).
+import re
+text="Tại Đại hội Thể thao Đông Nam Á 2021, Đội tuyển 
+nữ Việt Nam và Đội tuyển U-23 Việt Nam đã bảo vệ thành 
+công tấm huy chương vàng tại SEA Games 30 sau chiến 
+thắng lần lượt trước Đội tuyển nữ Thái Lan (1-0) và Đội 
+tuyển U-23 Thái Lan (1-0)."
+text_pre = re.sub("\d+", " ", text)
+print(text_pre)
+18/38
+3.2 TIỀN XỬ LÝ DỮ LIỆU VĂN BẢN
+ Xóa thẻ HTML:
+Ví dụ 3.2d: Sử dụng thư viện BeautifulSoup
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter3/Exam32d.py
+from bs4 import BeautifulSoup
+Text = "<html><head><title>Khoa học dữ 
+liệu</title><style>.call {background-color:black;} 
+</style><script>getit</script></head><body>Là một ngành
+học<div>đáp ứng xu hướng việc làm trong tương 
+lai.</div></body></html>"
+def remove_tags(html): 
+# parse html content
+soup = BeautifulSoup(html, "html.parser")
+for data in soup(['style', 'script']):
+data.decompose() # Remove tags
+return ' '.join(soup.stripped_strings)
+print(remove_tags(Text))
+Khoa học dữ liệu Là một 
+ngành học đáp ứng xu hướng 
+việc làm trong tương lai.
+19/38
+3.2 TIỀN XỬ LÝ DỮ LIỆU VĂN BẢN
+ Chuyển đổi biểu tượng cảm xúc thành văn bản:
+‐ Sử dụng thư viện emot
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Emoji Icons
+😍  smiling_face_with_heart-eyes
+🤪  zany_face
+🤓  nerd_face
+Emoji Unicode
+:D  Laughing_big_grin_or_laugh_with_glasses 
+;)  Wink_or_smirk
+20/38
+3.2 TIỀN XỬ LÝ DỮ LIỆU VĂN BẢN
+ Chuyển đổi biểu tượng cảm xúc thành văn bản:
+Ví dụ 3.3: Sử dụng thư viện emot
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter3/Exam33.py
+def converting_emojis(text):
+for x in EMOTICONS_EMO:
+text = text.replace(x, "_".join(EMOTICONS_EMO[x].replace(",","").replace(":","").split()))
+for x in UNICODE_EMOJI:
+text = text.replace(x, "_".join(UNICODE_EMOJI[x].replace(",","").replace(":","").split()))
+return text
+text = "What are you saying 😂. I am the boss :), and why are you so 😒"
+text_pre=converting_emojis(text)
+print(text_pre)
+What are you saying face_with_tears_of_joy. I am the boss Happy_face_or_smiley, and why are you so 
+unamused_face
+Đọc thêm: https://github.com/NeelShah18/emot/blob/master/emot/emo_unicode.py
+21/38
+3.2 TIỀN XỬ LÝ DỮ LIỆU VĂN BẢN
+ Xóa các từ không có nghĩa (Stop Words):
+‐ Stop Words là từ có tần suất xuất hiện lớn trong văn bản, thường không mang ý
+nghĩa quan trọng;
+• Ví dụ: giới từ, liên từ, đại từ,...
+• "the", "and", "a", "an", "in",…
+• "ai", "bạn", "có", "biết",…
+‐ Loại bỏ Stop Words nhằm giảm kích thước của văn bản, tăng tốc độ xử lý và cải
+thiện độ chính xác;
+‐ Stop Words cũng có thể mang ý nghĩa, việc loại bỏ Stop Words có thể làm giảm
+chất lượng dữ liệu.
+‐ Có 3 cách để loại bỏ Stop Words: Thư viện xử lý NNTN, dùng từ điển, dựa theo tần
+suất xuất hiện của từ;
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Tham khảo bộ Stop Words tiếng Việt, tác giả Van-Duyet Le:
+https://github.com/stopwords/vietnamese-stopwords/blob/master/vietnamese-stopwords.txt
+22/38
+3.2 TIỀN XỬ LÝ DỮ LIỆU VĂN BẢN
+ Xóa các từ không có nghĩa (Stop Words):
+Ví dụ 3.4a: Sử dụng thư viện nltk
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+This introduction NLP. It likely useful, people, Machine learning new electrcity. There would less hype around 
+AI action going forward,python best tool! R good langauage, I like book, I want books like this.
+Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter3/Exam34a.py
+text="This is introduction to NLP. It is likely to be useful, to people, Machine 
+learning is the new electrcity. There would be less hype around AI and more action 
+going forward, python is the best tool! R is good langauage, I like this book, I want 
+more books like this."
+#remove stop words
+stop = stopwords.words('english')
+text_pre = " ".join(text for text in text.split() if text not in stop)
+print(text_pre)
+23/38
+3.2 TIỀN XỬ LÝ DỮ LIỆU VĂN BẢN
+ Xóa các từ không có nghĩa (Stop Words):
+Ví dụ 3.4b: Sử dụng từ điển Stop Words
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Theo giới chuyên môn, lối U20 Việt Nam đa dạng, linh hoạt sơ đồ đội hình chiến thuật, khả năng tình công 
+phòng ngự.
+Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter3/Exam34b.py
+text="Theo giới chuyên môn, lối chơi của U20 Việt Nam khá đa dạng, linh hoạt hơn trong 
+sơ đồ đội hình và chiến thuật, có khả năng chuyển tình thế nhanh trong tấn công và 
+phòng ngự."
+path=os.path.dirname(__file__)
+f = open(path+r"\vietnamese-stopwords.txt", "r", encoding="utf-8")
+#Get Stop words Dictionaries
+List_StopWords=f.read().split("\n")
+#remove stop words
+text_pre=" ".join(text for text in text.split() if text not in List_StopWords)
+print(text_pre)
+24/38
+3.2 TIỀN XỬ LÝ DỮ LIỆU VĂN BẢN
+ Tách câu:
+‐ Sử dụng đặc trưng của dấu chấm để tách câu;
+‐ Sử dụng thư viện xử lý NNTN.
+Ví dụ 3.5a: Sử dụng dấu chấm câu
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+text="U20 Qatar vẫn còn cơ hội đi tiếp dù khá mong manh. Họ phải thắng Úc đậm và đợi 
+chờ U20 Việt Nam đánh bại Iran. Khi đó, Qatar mới có thể nghĩ đến chuyện đoạt vé vào 
+vòng trong. Đó là cơ sở để U20 Việt Nam kỳ vọng vào tấm vé đi tiếp ngay cả khi không 
+thể có kết quả tốt trước Iran."
+text_pre=text.split(".")
+text_pre.remove("")
+print(text_pre)
+['U20 Qatar vẫn còn cơ hội đi tiếp dù khá mong manh', ' Họ phải thắng Úc đậm và đợi chờ U20 Việt Nam 
+đánh bại Iran', ' Khi đó, Qatar mới có thể nghĩ đến chuyện đoạt vé vào vòng trong', ' Đó là cơ sở để U20 Việt 
+Nam kỳ vọng vào tấm vé đi tiếp ngay cả khi không thể có kết quả tốt trước Iran']
+Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter3/Exam35a.py
+25/38
+3.2 TIỀN XỬ LÝ DỮ LIỆU VĂN BẢN
+ Tách câu:
+‐ Sử dụng đặc trưng của dấu chấm để tách câu;
+‐ Sử dụng thư viện xử lý NNTN.
+Ví dụ 3.5b: Sử dụng thư viện nltk
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+['U20 Qatar vẫn còn cơ hội đi tiếp dù khá mong manh.', 'Họ phải thắng Úc đậm và đợi chờ U20 Việt Nam 
+đánh bại Iran.', 'Khi đó, Qatar mới có thể nghĩ đến chuyện đoạt vé vào vòng trong.', 'Đó là cơ sở để U20 Việt 
+Nam kỳ vọng vào tấm vé đi tiếp ngay cả khi không thể có kết quả tốt trước Iran.']
+Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter3/Exam35a.py
+import nltk
+text="U20 Qatar vẫn còn cơ hội đi tiếp dù khá mong manh. Họ phải thắng Úc đậm và đợi 
+chờ U20 Việt Nam đánh bại Iran. Khi đó, Qatar mới có thể nghĩ đến chuyện đoạt vé vào 
+vòng trong. Đó là cơ sở để U20 Việt Nam kỳ vọng vào tấm vé đi tiếp ngay cả khi không 
+thể có kết quả tốt trước Iran."
+sentence_list = nltk.sent_tokenize(text)
+print(sentence_list)
+26/38
+3.2 TIỀN XỬ LÝ DỮ LIỆU VĂN BẢN
+ Chuẩn hóa văn bản (Standardizing Text):
+‐ Là quá trình chuyển đổi văn bản về một dạng chuẩn;
+‐ Bao gồm loại bỏ các ký tự số, thay thế các từ viết tắt bằng các từ đầy đủ tương ứng, …
+Ví dụ:
+NCKH  Nghiên cứu khoa học
+NNTN  Ngôn ngữ tự nhiên
+XHCN  Xã hội chủ nghĩa
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Nguồn từ điển viết tắt, tiếng lóng trong tiếng Việt:
+- https://gist.github.com/nguyenvanhieuvn/7d9441c10b3c2739499fc5a4d9ea06fb
+27/38
+3.2 TIỀN XỬ LÝ DỮ LIỆU VĂN BẢN
+ Chuẩn hóa văn bản (Standardizing Text):
+Ví dụ 3.6: Sử dụng từ điển các từ viết tắt
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+lookup_dict = {'nlp':'natural language processing', 'ur':'your', "wbu" : "what about you"}
+def text_std(input_text):
+words = input_text.split()
+# Get Abbreviations Words
+text_pre=""
+for word in words:
+w=word
+w = re.sub(r'[^\w\s]','',w) #Removing Punctuation
+if w.lower() in lookup_dict:
+word=lookup_dict[w]
+text_pre=text_pre + " " + word 
+return text_pre
+text_pre=text_std("I like nlp it's ur choice.")
+print(text_pre)
+I like natural language processing it's your choice.
+Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter3/Exam36.py
+28/38
+ Sửa lỗi chính tả (Correcting Spelling):
+Ví dụ 3.7a: Sử dụng TextBlob
+Ví dụ 3.7b: Sử dụng autocorrect
+3.2 TIỀN XỬ LÝ DỮ LIỆU VĂN BẢN
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+from textblob import TextBlob
+text="GFG is a good compny and alays value ttheir employees."
+text_pre=TextBlob(text).correct()
+print(text_pre)
+GFG is a good company and always value their employees.
+Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter3/Exam37.py
+Đọc thêm: 
+- http://norvig.com/spell-correct.html
+- https://viblo.asia/p/thu-ap-dung-mo-hinh-dich-may-vao-bai-toan-tu-dong-sua-loi-tieng-viet-maGK7vJB5j2
+from autocorrect import spell
+text="GFG is a good compny and alays value ttheir employees."
+text_pre=spell(text)
+print(text_pre)
+29/38
+3.2 TIỀN XỬ LÝ DỮ LIỆU VĂN BẢN
+ Tách từ (Tokenizing):
+‐ Ví dụ 3.8a: Sử dụng thư viện nltk
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Đọc thêm:
+- https://vinbigdata.com/tokenization-la-gi-cac-ky-thuat-tach-tu-trong-xu-ly-ngon-ngu-tu-nhien/
+- https://github.com/undertheseanlp/word_tokenize
+import nltk
+text="This is introduction to NLP. It is likely to be 
+useful, to people, Machine learning is the new 
+electrcity. There would be less hype around AI and more 
+action going forward,python is the best tool! R is good 
+langauage, I like this book, I want more books like 
+this."
+text_pre=nltk.word_tokenize(text)
+print(text_pre)
+['This', 'is', 'introduction', 'to', 'NLP', 
+'.', 'It', 'is', 'likely', 'to', 'be', 'useful', 
+',', 'to', 'people', ',', 'Machine', 
+'learning', 'is', 'the', 'new', 
+'electrcity', '.', 'There', 'would', 'be', 
+'less', 'hype', 'around', 'AI', 'and', 
+'more', 'action', 'going', 'forward', ',', 
+'python', 'is', 'the', 'best', 'tool', '!', 
+'R', 'is', 'good', 'langauage', ',', 'I', 
+'like', 'this', 'book', ',', 'I', 'want', 
+'more', 'books', 'like', 'this', '.']
+Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter3/Exam38a.py
+30/38
+3.2 TIỀN XỬ LÝ DỮ LIỆU VĂN BẢN
+ Tách từ (Tokenizing):
+‐ Ví dụ 3.8b: Sử dụng thư viện Underthesea cho tiếng Việt
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+U20 Việt_Nam kỳ_vọng vào tấm vé 
+đi tiếp ngay cả khi không_thể có 
+kết_quả tốt trước Iran
+Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter3/Exam38b.py
+from underthesea import word_tokenize
+text="U20 Việt Nam kỳ vọng vào tấm vé đi tiếp ngay cả 
+khi không thể có kết quả tốt trước Iran"
+text_pre= word_tokenize(text, format="text")
+print(text_pre)
+31/38
+3.2 TIỀN XỬ LÝ DỮ LIỆU VĂN BẢN
+ Chuẩn hóa từ (Stemming and Lemmatization):
+‐ Stemming và Lemmatization là hai kỹ thuật để giảm thiểu sự đa dạng của các từ trong văn bản.
+Được sử dụng để giảm kích thước của bộ từ vựng trong các tác vụ NLP;
+‐ Stemming là quá trình chuyển từ về dạng cơ bản, bằng cách loại bỏ các hậu tố để giữ lại cơ bản
+của từ đó;
+• Ví dụ: jumping  jump
+caring  car
+‐ Lemmatization sử dụng thông tin ngữ pháp và văn phong để đưa từ về dạng nguyên thể.
+• Ví dụ: am, are, is  be
+car, cars, car's, cars'  car
+the boy's cars are different colors 
+ the boy car be differ color
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Đọc thêm:
+- https://nlp.stanford.edu/IR-book/html/htmledition/stemming-and-lemmatization-1.html
+- https://www.datacamp.com/tutorial/stemming-lemmatization-python
+32/38
+3.2 TIỀN XỬ LÝDỮ LIỆU VĂNBẢN
+ Chuẩn hóa từ (Stemming and Lemmatization):
+Ví dụ 3.9: sử dụng thư viện nltk
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+text = "I have three visions for India. In 3000 years of our history, people from all 
+over the world have come and invaded us, captured our lands, conquered our minds."
+#Tokenization (step before stemming)
+sentences = nltk.sent_tokenize(text) 
+# Lemmatization
+lemmatizer = WordNetLemmatizer()
+for i in range(len(sentences)):
+words = nltk.word_tokenize(sentences[i])
+words = [lemmatizer.lemmatize(word) for word in words 
+(if word not in set(stopwords.words('english')))]
+sentences[i] = ' '.join(words)
+print(sentences) 
+['I three vision India .', 'In 3000 year history , people world come invaded u , captured land , conquered mind .']
+Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter3/Exam39.py
+33/38
+3.2 TIỀN XỬ LÝDỮ LIỆU VĂNBẢN – BÀI TẬP
+ Viết code Python thực hiện các yêu cầu:
+ Lấy dữ liệu từ nguồn https://cnn.com/business
+ Tự động bóc tách tin tức, lưu mỗi tin vào 1 file .txt (vd: 1.txt, 2.txt, …)
+ Tiền xử lý cho các file .txt trên, mỗi file kết quả lưu vào file (vd: 1x.txt, 2x.txt,…);
+ Các nội dung tiền xử lý:
+‐ Chuyển văn bản thành chữ thường;
+‐ Loại bỏ URL;
+‐ Xóa dấu câu;
+‐ Xóa chữ số;
+‐ Tách câu;
+‐ Chuyển biểu tượng cảm xúc thành văn bản (Emojis and Emoticons);
+‐ Xóa các từ không có nghĩa (Stop Words);
+‐ Chuẩn hóa văn bản (Standardizing Text);
+‐ Sửa lỗi chính tả (Correcting Spelling);
+‐ Tách từ (Tokenizing);
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+34/38
+3.3 KHÁM PHÁ DỮ LIỆU VĂN BẢN
+ Tổng quan
+ Khám phá dữ liệu văn bản: là quá trình tìm hiểu và khám phá các đặc trưng và tính
+chất của dữ liệu văn bản;
+ Giúp chúng ta hiểu rõ hơn về nội dung của tập dữ liệu và có thể phát hiện ra những
+đặc trưng quan trọng, giúp cải thiện các tác vụ xử lý NLP;
+ Các công việc thường được thực hiện trong quá trình khám phá dữ liệu văn bản bao
+gồm:
+‐ Thống kê tần suất xuất hiện của từ và cụm từ;
+‐ Phân tích từ vựng;
+‐ Phân tích cú pháp;
+‐ Phân tích ngữ cảnh;
+‐ Khám phá các mối liên hệ.
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+35/38
+3.3 KHÁM PHÁ DỮ LIỆU VĂN BẢN
+ Cài đặt trên Python
+ Ví dụ 3.10: Sử dụng thư viện nltk
+(Nguồn dữ liệu: https://www.deeplearning.ai/resources/natural-language-processing/)
+‐ Thống kê tần suất xuất hiện của các từ trong bộ dữ liệu (sau khi xóa stopwords)
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+[('nlp', 64), ('models', 55), ('language', 52), ('text', 48), 
+('word', 45), ('model', 31), ('words', 29), ('learning', 26), 
+('like', 24), ('input', 24), ('natural', 23), ('used', 23), 
+('output', 18), ('many', 17), ('using', 17), ('deep', 17), 
+('document', 17), ('one', 16), ('data', 16), ('processing', 
+15), ('classification', 15), ('probability', 15), ('also', 15), 
+('techniques', 15), ('sentence', 14), ('ai', 13), ('tasks', 13), 
+('use', 13), ('neural', 13), ('based', 12), ('information', 12), 
+('libraries', 12), ('features', 11), ('example', 11), ('task', 11), 
+('topic', 11), ('training', 11), ('google', 10), ('systems', 10), 
+('languages', 9), ('machine', 9), ('sentiment', 9), 
+('documents', 9), ('modeling', 9), ('markov', 9), ('hidden', 
+9), ('applications', 8), ('human', 8), ('two', 8), ('analysis', 8)]
+36/38
+3.3 KHÁM PHÁ DỮ LIỆU VĂN BẢN
+ Cài đặt trên Python
+ Ví dụ 3.10: Sử dụng thư viện nltk
+(Nguồn dữ liệu: https://www.deeplearning.ai/resources/natural-language-processing/)
+‐ Trực quan hóa tần suất xuất hiện của các từ trong bộ dữ liệu
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+ Source Code: https://github.com/thuy-nguyenthanh/Web_Mining_Class/blob/main/Chapter3/Exam310.ipynb
+Word cloud
+37/38
+Câu 1. (Làm cá nhân)
+a. Thu thập dữ liệu văn bản trang web và lưu về file Cau1.txt
+Nguồn: https://en.wikipedia.org/wiki/Artificial_intelligence
+b. Thực hiện tiền xử lý nội dung của file Cau1.txt, lưu kết quả vào file Cau1_txl.txt;
+c. Thống kê tần suất từ xuất hiện trong văn bản;
+d. Trực quan hóa bằng đồ thị và word cloud;
+Câu 2. (Làm nhóm)
+Sử dụng bộ dữ liệu đã thu thập tại Câu 5, bài tập Slide 50 – Chương 2, để thực hiện các
+yêu cầu sau:
+a. Thực hiện tiền xử lý toàn bộ nội dung các file *.txt;
+b. Thống kê tần suất từ xuất hiện trong văn bản;
+c. Trực quan hóa bằng đồ thị và word cloud;
+Lưu ý: bộ dữ liệu này là văn bản tiếng Việt, nên cần sử dụng các thư viện NLP phù hợp.
+Gợi ý, các thư viện hỗ trợ xử lý NNTN tiếng Việt: Underthesea, pyvi, vntokenizer
+BÀI TẬP ÔN TẬP
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+38/38

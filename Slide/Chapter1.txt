@@ -1,0 +1,259 @@
+BÀI 
+GIẢNG 
+KHAI 
+PHÁ DỮ LIỆU WEB
+CHƯƠNG1.
+TỔNG QUAN
+VỀ KHAI PHÁ DỮ LIỆU WEB
+NGUYỄN THÀNH THỦY
+BỘ MÔN TIN HỌC QUẢN LÝ
+TRƯỜNG ĐẠI HỌC KINH TẾ, ĐẠI HỌC ĐÀ NẴNG
+THUYNT@DUE.EDU.VN
+NỘI DUNG
+ Khai phá dữ liệu
+ Khai phá dữ liệu văn bản
+ Khai phá dữ liệu web
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+2/24
+ Khái niệm
+ Khai phá dữ liệu (Data Mining) là công việc khai phá tri thức trong cơ
+sở dữ liệu (knowledge discovery in databases - KDD);
+ Là quá trình áp dụng các kỹ thuật để tự động khai thác và tìm ra tri
+thức từ nguồn dữ liệu lớn. Ví dụ: cơ sở dữ liệu, văn bản, hình ảnh,
+web,…
+ Mục đích chính của khai phá dữ liệu là khám phá tri thức ẩn hoặc
+không nhìn thấy, dưới dạng các mẫu hoặc từ các kho dữ liệu lớn;
+ Text Mining (Khai phá dữ liệu văn bản) và Web Mining (Khai phá dữ
+liệu Web) là một trong những ứng dụng quan trọng của Data Mining.
+KHAI PHÁ DỮ LIỆU
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+3/24
+ Các bước thực hiện khai phá dữ liệu
+ Bước 1. Làm sạch và tích hợp dữ liệu (Cleaning and
+Integration): làm sạch, loại bỏ nhiễu và các dữ liệu
+không cần thiết;
+ Bước 2. Trích chọn và chuyển đổi dữ liệu (Selection and
+Transformation): trích chọn dữ liệu từ kho dữ liệu; chọn
+trường và số lượng bản ghi dữ liệu phù hợp. Sau đó, dữ
+liệu sẽ được chuyển đổi sang các dạng phù hợp (mã
+hóa) cho quá trình xử lý tiếp theo;
+ Bước 3. Khai phá dữ liệu (Data mining): sử dụng những
+phương pháp phù hợp để tự động chắt lọc ra những
+mẫu dữ liệu có ý nghĩa;
+ Bước 4. Đo lường và biểu diễn tri thức (Evaluation and
+Presentation): Sử dụng các kỹ thuật đo lường để đánh
+giá và trực quan hóa kết quả tìm được.
+Các bước trên có thể lặp lại nhiều lần cho đến khi đạt được kết
+quả mong muốn.
+KHAI PHÁ DỮ LIỆU
+(Source: Data Mining - Concepts and Techniques Jiawei Han, Micheline Kamber)Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+4/24
+KHAI PHÁ DỮ LIỆU
+ Các loại dữ liệu
+ Dữ liệu Có cấu trúc (Structured data)
+ Dữ liệu Phi cấu trúc (Unstructured data)
+ Dữ liệu Bán cấu trúc (Semi-structured data)
+Source: https://jelvix.com/blog/structured-vs-unstructured-dataBài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+5/24
+KHAI PHÁ DỮ LIỆU
+ Các loại dữ liệu
+ Dữ liệu Có cấu trúc (Structured data)
+‐ Thông tin được tổ chức và phân loại theo một cấu trúc xác định;
+‐ Thông tin thường được tổ chức thành bảng bao gồm các cột và dòng, các thành
+phần của chúng có thể được liên kết (CSDL quan hệ), có thể dễ dàng
+xử lý bằng các công cụ truy vấn dữ liệu.
+Source: https://k21academy.com/microsoft-azure/dp-900/structured-data-vs-unstructured-data-vs-semi-structured-data/Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+6/24
+ Các loại dữ liệu
+ Dữ liệu Phi cấu trúc (Semi-structured data)
+‐ Thông tin không được sắp xếp theo mô hình hoặc lược đồ dữ liệu đặt trước và
+không thể lưu trữ trong CSDL quan hệ truyền thống.
+‐ Ví dụ: Tệp văn bản, social media và websites, media.
+KHAI PHÁ DỮ LIỆU
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+7/24
+KHAI PHÁ DỮ LIỆU
+ Các loại dữ liệu
+ Dữ liệu Bán cấu trúc (Semi-structured data)
+‐ Dữ liệu Bán cấu trúc dựa trên sự pha trộn của 2 loại dữ
+liệu Có cấu trúc và Phi cấu trúc;
+‐ Dữ liệu Bán cấu trúc không thể được lưu trữ dưới dạng các
+hàng và cột như trong CSDL, nó có một số thuộc tính tổ
+chức nhưng thiếu lược đồ cố định hoặc ràng buộc.
+‐ Ví dụ:
+• Email: nội dung của email thuộc dạng Không cấu trúc, 
+nhưng nó lại mang các dữ liệu Có cấu trúc như tên, địa 
+chỉ của người gửi và người nhận, thời gian gửi, …
+• Ảnh kỹ thuật số: đó là dữ liệu không cấu trúc, nhưng
+ảnh có thể được gắn thêm thông tin về ngày tháng và
+thời gian, nhãn về địa lý, ID của thiết bị,...
+Source: https://www.thegioididong.com/game-app/cach-xem-thong-tin-anh-chup-tren-ios-15-don-gian-1386107Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+8/24
+ Các kỹ thuật trong khai phá dữ liệu
+ Học có giám sát (Classification);
+ Học không giám sát (Clustering);
+ Khai thác dựa trên tập luật kết hợp (Association Rule Mining);
+ Khai thác mẫu tuyến tính (Regression).
+KHAI PHÁ DỮ LIỆU
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+9/24
+ Khái niệm – Khai phá dữ liệu văn bản (Text Mining)
+ Dữ liệu văn bản là một dạng dữ liệu phi cấu trúc với thông tin ở dạng chữ viết. Ý nghĩa
+của mỗi từ không cố định mà tuỳ thuộc vào từng ngữ cảnh khác nhau sẽ mang ý nghĩa
+khác nhau. Các từ trong văn bản được liên kết với nhau theo một ngôn ngữ nào đó;
+ Khai phá dữ liệu văn bản là quá trình trích chọn ra các tri thức mới, có giá trị và tác
+động được tiềm ẩn trong các văn bản, để sử dụng các tri thức này vào việc tổ chức
+thông tin tốt hơn nhằm hỗ trợ con người;
+ Khai phá dữ liệu văn bản = Khai phá dữ liệu + Xử lý ngôn ngữ tự nhiên (NLP)
+(NLP: Natural Language Processing)
+KHAI PHÁ DỮ LIỆU VĂN BẢN
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+10/24
+
+ Khái niệm – Khai phá dữ liệu văn bản (Text Mining)
+KHAI PHÁ DỮ LIỆU VĂN BẢN
+Source: https://nexocode.com/blog/posts/definitive-guide-to-nlp/Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+11/24
+ Một số miền ứng dụng của khai phá dữ liệu văn bản
+ Trích xuất thông tin (Information Extraction)
+ Theo dõi chủ đề (Topic tracking)
+ Tóm tắt văn bản (Summarization)
+ Phân loại văn bản (Categorization)
+ Phân cụm văn bản (Clustering)
+ Liên kết nội dung (Concept linking)
+ Hỏi - đáp (Question – Answering, ChatBot)
+KHAI PHÁ DỮ LIỆU VĂN BẢN
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+12/24
+ Khái niệm – Khai phá dữ liệu web (Web Mining)
+ Là các kỹ thuật khai phá dữ liệu từ nguồn dữ liệu web;
+ Là quá trình trích chọn thông tin hoặc tri thức hữu ích từ cấu trúc siêu liên kết
+web (Web hyperlink structure), nội dung trang (page content) và dữ liệu khai
+thác (usage data).
+KHAI PHÁ DỮ LIỆU WEB
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+13/24
+Web Mining = Data Mining + NLP + WWW
+ Phân loại khai phá dữ liệu web
+ Khai phá Nội dung web (Web Content Mining);
+ Khai phá Cấu trúc web (Web Structure Mining);
+ Khai phá Sử dụng web (Web Usage Mining);
+KHAI PHÁ DỮ LIỆU WEB
+Source: https://www.researchgate.net/publication/274708192_CURRENT_LITERATURE_REVIEW_-WEB_MININGBài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+14/24
+ Phân loại khai phá dữ liệu web
+ Khai phá Nội dung web (Web Content Mining)
+‐ Là quá trình khai thác, trích xuất và tích hợp dữ liệu, thông tin và kiến thức hữu
+ích từ dữ liệu trên trang web, bao gồm: văn bản, hình ảnh, audio và video;
+‐ Một số ứng dụng tiêu biểu:
+• Tìm kiếm thông tin (Web Search);
+• Phân loại trang web theo chủ đề;
+• Thu thập thông tin sản phẩm;
+• Lắng nghe mạng xã hội (Social Listening);
+• Khám phá ý kiến khách hàng;
+• …
+KHAI PHÁ DỮ LIỆU WEB
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+15/24
+ Phân loại khai phá dữ liệu web
+ Khai phá Nội dung web (Web Content Mining)
+KHAI PHÁ DỮ LIỆU WEB
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Tìm kiếm thông tin:
+- Trích xuất kết quả tìm kiếm;
+- Gợi ý các trang web chứa thông tin liên quan. 
+16/24
+
+ Phân loại khai phá dữ liệu web
+ Khai phá Nội dung web (Web Content Mining)
+KHAI PHÁ DỮ LIỆU WEB
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Phân loại trang web theo chủ đề;
+(BaoMoi.com) Các bài báo được tự 
+động tổng hợp và phân loại theo 
+chủ đề theo thời gian thực.
+17/24
+ Phân loại khai phá dữ liệu web
+ Khai phá Nội dung web (Web Content Mining)
+KHAI PHÁ DỮ LIỆU WEB
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Thu thập thông tin sản phẩm:
+- Tên sản phẩm
+- Hình ảnh
+- Giá bán
+- Số lượng đã bán
+- Tên địa phương
+- …
+18/24
+WebSoSanh.vn
+Shopee.vn
+ Phân loại khai phá dữ liệu web
+ Khai phá Nội dung web (Web Content Mining)
+KHAI PHÁ DỮ LIỆU WEB
+Lắng nghe mạng xã hội:
+- Thu thập thông tin phản hồi 
+của cộng đồng mạng về một 
+sản phẩm, dịch vụ, cá nhân, 
+tổ chức,…
+- Từ các nguồn: báo điện tử, 
+diễn đàn, blog, trang review, 
+mạng xã hội, …
+- Hỗ trợ xử lý truyền thông, 
+marketing,…
+Nguồn:
+https://pano.vn/wp-content/uploads/2016/02/ss1.jpg
+https://ecommerce-optimizer.com/social-listening/
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+19/24
+ Phân loại khai phá dữ liệu web
+ Khai phá Cấu trúc web (Web Structure Mining)
+‐ Là phá trình khám phá tri thức hữu ích từ các siêu liên kết đại diện cho cấu trúc
+của Web;
+‐ Một số ứng dụng tiêu biểu: Xác định mức độ quan trọng của một trang web khi
+có nhiều liên kết trỏ tới; Xác định các trang web có nội dung liên quan khi được
+liên kết với nhau; Khám phá các cộng đồng người dùng có chung sở thích,...
+KHAI PHÁ DỮ LIỆU WEB
+Source: https://www.researchgate.net/publication/242934482_The_Architecture_of_a_Massively_Distributed_Hypermedia_SystemBài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+20/24
+ Phân loại khai phá dữ liệu web
+ Khai phá Sử dụng web (Web Usage Mining)
+‐ Web Log: là dữ liệu nhật ký truy cập web của người dùng khi tương tác trên trang
+web, sẽ được web server ghi nhận;
+‐ Khai phá sử dụng web (Web Mining, Web Log Mining) hay còn gọi là khai phá hồ
+sơ web hay khai phá nhật ký truy cập web là quá trình khai thác, trích xuất để lấy
+ra các thông tin hữu ích trong hồ sơ truy cập web của người dùng;
+‐ Một số ứng dụng tiêu biểu: Phân tích nội dung quan tâm và hành vi (Behavior
+Analysis) của người dùng trên trang web; Phân tích và đánh giá tính trải nghiệm
+của người dùng trên web nhằm cải thiện chất lượng trang web; …
+KHAI PHÁ DỮ LIỆU WEB
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+21/24
+ Phân loại khai phá dữ liệu web
+ Khai phá sử dụng web (Web Usage Mining)
+KHAI PHÁ DỮ LIỆU WEB
+Nguồn: https://www.octoboard.com/reports/google-analytics-seo-dashboard-audience-web-traffic
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+22/24
+ Phân loại khai phá dữ liệu web
+ Khai phá sử dụng web (Web Usage Mining)
+KHAI PHÁ DỮ LIỆU WEB
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+Nguồn: 
+“A Survey of Web Usage Mining: Concepts With Applications and Its Future Scope”
+Jitendra N. Shrivastava, Shivendra Pratap Singh
+International Journal of Computer Science Trends and Technology (IJCST)
+Volume 4 Issue 2, Mar - Apr 2016
+Link: http://www.ijcstjournal.org/volume-4/issue-2/IJCST-V4I2P1.pdf
+23/24
+ Đặc trưng của dữ liệu web
+ Số lượng dữ liệu rất lớn;
+ Được đăng tải ở nhiều dạng ứng dụng khác nhau: website, mạng xã hội,…
+ Dữ liệu phân tán và không đồng nhất (văn bản, hình ảnh, video, audio,…);
+ Dữ liệu ở dạng phi cấu trúc;
+ Dữ liệu luôn được thay đổi và cập nhật thường xuyên;
+ …
+Dữ liệu web có đặc trưng rất khác so với CSDL truyền thống (có cấu trúc và đồng
+nhất), đòi hỏi nhiều kỹ thuật phức tạp để giải quyết hiệu quả dữ liệu này.
+KHAI PHÁ DỮ LIỆU WEB
+Bài giảng KHAI PHÁ DỮ LIỆU WEB - Nguyễn Thành Thủy, MIS Dept. - DUE
+24/24

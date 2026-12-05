@@ -1,0 +1,11 @@
+d1 RAW: Kêu 1 phần cơm trộn và chả cá lạp_xưởng
+d1 CLEAN: kêu cơm trộn chả cá lạp_xưởng
+
+d2 RAW: Gọi cơm trộn maika với trà chanh
+d2 CLEAN: gọi cơm trộn maika trà_chanh
+
+d3 RAW: Vô_cùng thất_vọng và bức_xúc về phong_cách phục_vụ nơi đây
+d3 CLEAN: vô_cùng thất_vọng bức_xúc phong_cách phục_vụ
+
+d4 RAW: Làm_phiền quán coi lại nhân_viên của mình đi ạ
+d4 CLEAN: làm_phiền quán coi nhân_viên đi

@@ -1,0 +1,12 @@
+d1 RAW: nhìn đồng_hồ thì mới 9h20 àh
+d1 CLEAN: đồng_hồ h_àh
+
+d2 RAW: ( trên fb thật giả lận lộn )
+d2 CLEAN: fb giả lận lộn
+
+d3 RAW: Order ăn tại_chỗ thì làm mang về
+d3 CLEAN: order tại_chỗ
+
+d4 RAW: quán được view ngồi mát_mẻ 24/24 thôi
+d4 CLEAN: quán view mát_mẻ
+

@@ -1,0 +1,4 @@
+Tu pho bien nhat toan tap: 'quán' voi tan suat 2504.
+Mo hinh Logistic Regression dat Accuracy=0.8183, F1(pos)=0.8228 tren tap test.
+Du lieu can bang 2 nhan (1000 neg / 1000 pos), khong co van de mat can bang lop.
+Luu y chat luong du lieu: khoang 104/2000 file (5.2%) bi loi encoding goc (dau cach chen truoc dau thanh), da duoc chuan hoa mot phan bang NFC nhung co the con sot vai token bi tach du. Day la loi co san trong du lieu goc, khong phai loi code.

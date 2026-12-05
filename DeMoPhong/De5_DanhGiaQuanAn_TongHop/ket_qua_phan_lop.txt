@@ -1,0 +1,17 @@
+Confusion matrix (labels=[neg,pos]):
+[[238  62]
+ [ 47 253]]
+
+Accuracy: 0.8183
+Precision(pos): 0.8032
+Recall(pos): 0.8433
+F1(pos): 0.8228
+
+              precision    recall  f1-score   support
+
+         neg       0.84      0.79      0.81       300
+         pos       0.80      0.84      0.82       300
+
+    accuracy                           0.82       600
+   macro avg       0.82      0.82      0.82       600
+weighted avg       0.82      0.82      0.82       600

@@ -1,0 +1,32 @@
+NHAN XET - DE 10 (BOW + Cosine, khung Final nam ngoai)
+
+1. Du lieu that 100%, khong bia:
+   - Cau1_RawData: 50 file tin tuc that (UTF-16) trich tu bo 475 van ban (nguon De1).
+   - Cau4_CleanData.txt: 20 cau that trich tu 3 bai bao that (chu de AN/TT/GDu trong corpus),
+     da tien xu ly + tach tu bang Pyvi + loai stopword.
+   - d1..d4 (Cau2/Cau3): 4 cau that trich tu 4 bai bao khac nhau thuoc chu de DL (du lich),
+     chon bang thuat toan uu tien cap co do chong lan tu vung cao nhat trong so cac ung vien,
+     de dam bao Cosine khong bi trieu tieu ve 0 toan bo (tinh huong khong co y nghia su pham).
+
+2. Ket qua Cau 4 (Silhouette + KMeans):
+   - Silhouette chon K=6 (diem cao nhat trong K=2..6), khong phai K=3 nhu ky vong ban dau
+     tu 3 bai bao nguon. Ly do: moi bai bao that co nhieu doan/y nho ben trong (vd bai ve
+     "nhac si khang chien" co ca doan ve tieu su va doan ve bai hat cu the; bai ve "ao dai"
+     co doan gioi thieu nha thiet ke rieng va doan noi ve trang phuc rieng) -> KMeans + Silhouette
+     tach dung thanh cac cum nho hon, mach lac hon la ep ve dung 3 cum lon.
+   - Day la hien tuong that cua du lieu van ban ngan, khong phai loi: minh hoa dung tinh than
+     "to hop tu/cau that khong phai luc nao cung gon gang thanh dung N chu de nhu de bai ki vong".
+   - Neu muon luyen tap voi ket qua "dep" K=3 ro rang, co the dung lai du lieu De1 (475 van ban,
+     K=5 bam sat 5 nhan chu de that) da co san trong De1_PhanCum_TuongDong.
+
+3. Cau 2/3 (tay): BOW + Cosine giua d1,d2,d3 cho ket qua nho nhung khac 0
+   (cos(d1,d2)=0.1166, cos(d1,d3)=0.0668, cos(d2,d3)=0.0546) vi ca 3 deu thuoc chu de du lich
+   nhung noi ve 3 khia canh rat khac nhau (nha hat, gia phong, luong khach) - khong loai bo
+   stop word o buoc nay (dung tinh than "lam tay tung buoc" nhu bai giai mau nam ngoai).
+
+4. Nhung diem co tinh da lam dung theo dung yeu cau de that (tranh lap loi thay trong bai mau
+   nam ngoai STT 22):
+   - Dung duong dan TUONG DOI trong ca 2 notebook (khong hardcode duong dan tuyet doi).
+   - Co thuc hien buoc "chuyen emoji/emoticon sang text" trong tien xu ly Cau 1 (bai mau nam
+     ngoai bo sot buoc nay).
+   - Khong dung sai thu vien (vd SnowballStemmer tieng Anh) cho van ban tieng Viet.

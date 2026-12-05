@@ -1,0 +1,4 @@
+Cum 0 (3 danh gia): tap trung vao the, is, to, in, good
+Cum 1 (57 danh gia): tap trung vao phòng, khách_sạn, nhân_viên, có_thể, bơi
+Cum 2 (21 danh gia): tap trung vao vị_trí, phòng, trung_tâm, nhân_viên, sạch_sẽ
+Cum 3 (19 danh gia): tap trung vao đẹp, nhân_viên, phòng, resort, ngon
