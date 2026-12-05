@@ -1,0 +1,28 @@
+De 20 - Nhan xet
+
+1. Cau 4 (Elbow Method):
+   Duong cong inertia (WCSS) theo K=2..8 giam kha deu/tuyen tinh, KHONG co diem khuyu tay
+   that ro rang (day la dac diem thuc te thuong gap voi du lieu van ban ngan, thua - 20 cau,
+   ma tran TF-IDF 20x63). Dung phuong phap khoang cach vuong goc toi duong noi diem dau-cuoi
+   de chon K mot cach khach quan (khong "nhin bang mat" roi chon theo cam tinh): K=3 co
+   khoang cach lon nhat (0.11) nhung chi nhinh hon K=4 (0.10) mot chut - day la mot "elbow
+   mem", khong phai mot khuyu tay sac net. Ket qua phan cum voi K=3 cung kha lech
+   (2 / 3 / 15 cau) - cum lon nhat gom phan lon cau do TF-IDF tren van ban rat ngan kho
+   tach biet ro rang. Day la gioi han thuc te cua Elbow Method tren du lieu it/ngan,
+   khong phai loi code.
+
+2. Du lieu goc (binh luan quan an, instagram-style) co nhieu tu viet tat/teencode that
+   (vd "k", "ko" = khong; cac token don le "i", "c", "n", "ng" xuat hien trong wordcloud
+   la cac manh vun tu cach viet khong co khoang trang chuan hoac viet tat 1 ky tu cua
+   nguoi dung that) - day la dac diem that cua du lieu mang xa hoi tieng Viet, khong
+   phai loi tien xu ly. Da ap dung day du buoc chuyen emoji/emoticon -> text (dung
+   Data/emoji_map.csv, xay dung thu cong tu cac emoji thuc su xuat hien trong mau du lieu
+   da chon cho de nay).
+
+3. Cau 2/3 (N-gram bigram + Jaccard): da doi chieu dung voi KiemTra_TinhTay.ipynb truoc khi
+   dua vao Excel/Word - Jaccard(d1,d2)=1/8=0.1250 (chung bigram "com tron"), Jaccard(d1,d3)=0,
+   Jaccard(d2,d3)=0 (d3 la danh gia tieu cuc ve phuc vu, khac chu de voi d1/d2 noi ve mon an).
+
+4. Duong dan: toan bo code trong 2 notebook dung duong dan tuong doi ("Data/...") dung
+   quy dinh cua de that (khong hardcode duong dan tuyet doi nhu loi cua bai giai mau nam
+   ngoai STT 22).

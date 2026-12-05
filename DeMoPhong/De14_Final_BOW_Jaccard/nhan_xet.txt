@@ -1,0 +1,29 @@
+De 14 - Nhan xet
+
+1) Cau 1: Pipeline tien xu ly day du (lowercase, xoa URL, chuyen emoji/emoticon sang text bang
+   thu vien emoji + bang anh xa emoticon thu cong, xoa so, tach tu bang Pyvi, xoa stopword). Du
+   lieu 50 tin tuc that (UTF-16) khong chua emoji/emoticon thuc su, nhung buoc nay van duoc cai
+   dat day du de dung quy trinh chuan va tranh loi "bo sot emoji->text" da thay trong bai giai
+   mau nam ngoai (STT 22).
+
+2) Cau 2/3 (BOW + Jaccard, lam tay): d1..d4 la 4 cau/doan that trich tu bao chi that (chu de thoi
+   trang + bat dong san de tao doi lap ro ret). Vocab 31 tu. Jaccard(d1,d2)=0.0714,
+   Jaccard(d1,d3)=0.0625, Jaccard(d2,d3)=0.1111 - ca 3 cap deu chi chung dung 1 tu ("thoi_trang"),
+   d4 (bat dong san) khong chia se tu nao voi d1/d2/d3. So lieu da doi chieu khop giua
+   KiemTra_TinhTay.ipynb, file Excel (cong thuc that, khong hardcode) va file Word (anh chup tu
+   Excel).
+
+   Luu y ky thuat: cong thuc dem tu trong Excel dung ky thuat LEN/SUBSTITUTE voi pattern " "&tu&" ",
+   moi occurrence that su loai bo (LEN(tu)+2) ky tu (1 space truoc + tu + 1 space sau), khong phai
+   (LEN(tu)+1) - da phat hien va sua loi nay truoc khi xuat anh chup (ban dau cho ra so le vi du
+   2.18 thay vi 2).
+
+3) Cau 4 (TF-IDF + Silhouette + KMeans): 20 cau that trich tu 3 chu de (bat dong san, du lich,
+   giai tri/showbiz). Silhouette chon K=6 (diem Silhouette thap, 0.016-0.035, vi cau ngan va it
+   trung lap tu vung) thay vi dung 3 cum nhu ky vong ban dau - day la ket qua trung thuc cua du
+   lieu that, khong ep buoc. Doc ket qua cho thay cac cum nho (2-3 cau) van gom dung cac cau cung
+   chu de con (vd Cum 4 = xay dung/dau tu bat dong san, Cum 5 = gia dat/can ho, Cum 1 = mo ta mau
+   sac bien), con Cum 3 (8 cau) la nhom "catch-all" gom cac cau khong co tu khoa chung ro ret.
+
+4) Dinh dang & quy trinh: dung dung quy uoc de Final that (thu muc <STT>_Final, duong dan tuong
+   doi, Cau2/Cau3 lam tay vao <STT>.docx, Cau1/Cau4 la <STT>_CauN.ipynb giu output da chay).

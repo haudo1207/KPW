@@ -1,0 +1,28 @@
+De 21 - N-gram (bigram) + Euclidean distance - review khach san that (De7 corpus, seed 21)
+
+1) Du lieu: 100 review that (sau dedup tu 125 dong goc cua reviews_raw.csv), 20 khach san khac nhau.
+   - Cau1_RawData: 100 file .txt that.
+   - Cau4_CleanData.txt: 20 cau ngan that, trich tu 14 khach san khac nhau, da tien xu ly (pyvi + xoa stopword).
+
+2) Cau 2/3 (tinh tay, N-gram bigram + Euclidean):
+   - d1..d4 la 4 cau that (chu de: nhan vien/le tan, phong oc, bua sang) de co do phu hop/khac biet ro rang.
+   - Vocab bigram: 23 bigram.
+   - Euclidean(d1,d2) = 2.8284  (gan nhau nhat - chung bigram "nhan_vien than_thien")
+   - Euclidean(d1,d3) = 3.6056
+   - Euclidean(d2,d3) = 3.8730  (xa nhau nhat)
+   - Da doi chieu dung voi KiemTra_TinhTay.ipynb (CountVectorizer ngram_range=(2,2)) va cong thuc Excel
+     (SUMPRODUCT/SQRT(SUMSQ...)) - khop tuyet doi.
+
+3) Cau 4 (TF-IDF -> Silhouette -> KMeans):
+   - Silhouette rat thap cho moi K (0.02 - 0.04) - day la dac diem that cua du lieu ngan, tu vung thua
+     (TF-IDF 20x100), khong phai loi. Van chon duoc K=6 (silhouette cao nhat = 0.0398).
+   - Cac cum deu co y nghia thuc te ro rang khi doc lai noi dung:
+     Cum 0: vi tri/dia diem; Cum 1: phong/khong gian; Cum 2: nhan vien/le tan;
+     Cum 3: trai nghiem chung tich cuc; Cum 4: khach san/canh quan; Cum 5: 1 cau phan nan rieng le (outlier).
+   - Ghi nhan trung thuc thay vi ep K=3 "chu de an" nhu de goc nam ngoai, vi du lieu thuc te o day
+     khong chia dep thanh dung 3 nhom.
+
+4) Tranh lap lai loi cua bai giai mau nam ngoai (STT 22):
+   - Dung duong dan tuong doi xuyen suot (Data/..., khong hardcode D:\...).
+   - Co thuc hien buoc chuyen emoji/emoticon -> text (emoji.demojize) trong Cau1, du corpus nay it emoji.
+   - Khong dung SnowballStemmer tieng Anh cho van ban tieng Viet.
